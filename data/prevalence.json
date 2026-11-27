@@ -2007,7 +2007,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.17"
+    "raw_value": "7.16"
   },
   {
     "date": "2025-10-27",
@@ -2477,7 +2477,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "139.0"
+    "raw_value": "140.0"
   },
   {
     "date": "2025-11-07",
@@ -2517,7 +2517,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "4.71"
+    "raw_value": "4.7"
   },
   {
     "date": "2025-11-08",
@@ -2647,7 +2647,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "126.0"
+    "raw_value": "125.0"
   },
   {
     "date": "2025-11-11",
@@ -2717,7 +2717,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "3.52"
+    "raw_value": "3.51"
   },
   {
     "date": "2025-11-13",
@@ -3317,7 +3317,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.32"
+    "raw_value": "2.31"
   },
   {
     "date": "2025-11-27",
@@ -3417,7 +3417,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "72.0"
+    "raw_value": "73.0"
   },
   {
     "date": "2025-11-29",
@@ -3627,7 +3627,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "126.0"
+    "raw_value": "127.0"
   },
   {
     "date": "2025-12-04",
@@ -4207,7 +4207,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "1.84"
+    "raw_value": "1.83"
   },
   {
     "date": "2025-12-18",
@@ -4627,7 +4627,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "1.76"
+    "raw_value": "1.75"
   },
   {
     "date": "2025-12-28",
@@ -4827,7 +4827,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "1.86"
+    "raw_value": "1.85"
   },
   {
     "date": "2026-01-02",
@@ -5327,7 +5327,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "1.95"
+    "raw_value": "1.94"
   },
   {
     "date": "2026-01-14",
@@ -5587,7 +5587,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.14"
+    "raw_value": "2.13"
   },
   {
     "date": "2026-01-20",
@@ -6377,7 +6377,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.85"
+    "raw_value": "2.84"
   },
   {
     "date": "2026-02-08",
@@ -6627,7 +6627,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.81"
+    "raw_value": "2.8"
   },
   {
     "date": "2026-02-14",
@@ -6747,7 +6747,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.83"
+    "raw_value": "2.82"
   },
   {
     "date": "2026-02-17",
@@ -6797,7 +6797,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "118.0"
+    "raw_value": "119.0"
   },
   {
     "date": "2026-02-18",
@@ -6837,7 +6837,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "100.0"
+    "raw_value": "101.0"
   },
   {
     "date": "2026-02-19",
@@ -6867,7 +6867,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.8"
+    "raw_value": "2.81"
   },
   {
     "date": "2026-02-20",
@@ -6917,7 +6917,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.7"
+    "raw_value": "2.71"
   },
   {
     "date": "2026-02-21",
@@ -6957,7 +6957,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.72"
+    "raw_value": "2.73"
   },
   {
     "date": "2026-02-22",
@@ -7047,7 +7047,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.69"
+    "raw_value": "2.7"
   },
   {
     "date": "2026-02-24",
@@ -7087,7 +7087,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.62"
+    "raw_value": "2.63"
   },
   {
     "date": "2026-02-25",
@@ -7127,7 +7127,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.55"
+    "raw_value": "2.56"
   },
   {
     "date": "2026-02-26",
@@ -8537,7 +8537,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.14"
+    "raw_value": "2.13"
   },
   {
     "date": "2026-03-31",
@@ -9777,7 +9777,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "1.15"
+    "raw_value": "1.14"
   },
   {
     "date": "2026-04-29",
@@ -10377,7 +10377,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "21.0"
+    "raw_value": "22.0"
   },
   {
     "date": "2026-05-13",
@@ -10497,7 +10497,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "0.95"
+    "raw_value": "0.96"
   },
   {
     "date": "2026-05-16",
@@ -10537,7 +10537,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "0.95"
+    "raw_value": "0.96"
   },
   {
     "date": "2026-05-17",
@@ -11007,7 +11007,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "1.07"
+    "raw_value": "1.06"
   },
   {
     "date": "2026-05-28",
@@ -11937,7 +11937,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "0.77"
+    "raw_value": "0.76"
   },
   {
     "date": "2026-06-19",
@@ -13307,7 +13307,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "0.82"
+    "raw_value": "0.81"
   },
   {
     "date": "2026-07-21",
@@ -14417,7 +14417,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.62"
+    "raw_value": "2.61"
   },
   {
     "date": "2026-08-16",
@@ -14587,7 +14587,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.66"
+    "raw_value": "2.65"
   },
   {
     "date": "2026-08-20",
@@ -14897,7 +14897,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "77.0"
+    "raw_value": "78.0"
   },
   {
     "date": "2026-08-27",
@@ -14927,7 +14927,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "3.52"
+    "raw_value": "3.53"
   },
   {
     "date": "2026-08-28",
@@ -14977,7 +14977,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "3.5"
+    "raw_value": "3.51"
   },
   {
     "date": "2026-08-29",
@@ -15017,7 +15017,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "3.53"
+    "raw_value": "3.54"
   },
   {
     "date": "2026-08-30",
@@ -15107,7 +15107,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "3.72"
+    "raw_value": "3.73"
   },
   {
     "date": "2026-09-01",
@@ -15147,7 +15147,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "4.01"
+    "raw_value": "4.02"
   },
   {
     "date": "2026-09-02",
@@ -15187,7 +15187,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "4.17"
+    "raw_value": "4.18"
   },
   {
     "date": "2026-09-03",
@@ -15667,7 +15667,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "6.16"
+    "raw_value": "6.15"
   },
   {
     "date": "2026-09-14",
@@ -15787,7 +15787,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "6.91"
+    "raw_value": "6.9"
   },
   {
     "date": "2026-09-17",
@@ -15827,7 +15827,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.15"
+    "raw_value": "7.14"
   },
   {
     "date": "2026-09-18",
@@ -15837,7 +15837,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "188.0"
+    "raw_value": "189.0"
   },
   {
     "date": "2026-09-18",
@@ -15967,7 +15967,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.44"
+    "raw_value": "7.45"
   },
   {
     "date": "2026-09-21",
@@ -16097,7 +16097,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "241.0"
+    "raw_value": "242.0"
   },
   {
     "date": "2026-09-24",
@@ -16137,7 +16137,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "248.0"
+    "raw_value": "249.0"
   },
   {
     "date": "2026-09-25",
@@ -16177,7 +16177,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.4"
+    "raw_value": "8.41"
   },
   {
     "date": "2026-09-26",
@@ -16217,7 +16217,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.51"
+    "raw_value": "8.52"
   },
   {
     "date": "2026-09-27",
@@ -16267,7 +16267,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.54"
+    "raw_value": "8.55"
   },
   {
     "date": "2026-09-28",
@@ -16307,7 +16307,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.82"
+    "raw_value": "8.83"
   },
   {
     "date": "2026-09-29",
@@ -16347,7 +16347,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.15"
+    "raw_value": "9.17"
   },
   {
     "date": "2026-09-30",
@@ -16357,7 +16357,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "345.0"
+    "raw_value": "346.0"
   },
   {
     "date": "2026-09-30",
@@ -16387,7 +16387,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.31"
+    "raw_value": "9.34"
   },
   {
     "date": "2026-10-01",
@@ -16427,7 +16427,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.38"
+    "raw_value": "9.41"
   },
   {
     "date": "2026-10-02",
@@ -16437,7 +16437,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "299.0"
+    "raw_value": "300.0"
   },
   {
     "date": "2026-10-02",
@@ -16447,7 +16447,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_deaths_ONSRegByWeek",
-    "raw_value": "42.0"
+    "raw_value": "43.0"
   },
   {
     "date": "2026-10-02",
@@ -16477,7 +16477,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.39"
+    "raw_value": "9.42"
   },
   {
     "date": "2026-10-03",
@@ -16487,7 +16487,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "235.0"
+    "raw_value": "236.0"
   },
   {
     "date": "2026-10-03",
@@ -16517,7 +16517,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.48"
+    "raw_value": "9.52"
   },
   {
     "date": "2026-10-04",
@@ -16567,7 +16567,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.52"
+    "raw_value": "9.55"
   },
   {
     "date": "2026-10-05",
@@ -16607,7 +16607,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.36"
+    "raw_value": "9.4"
   },
   {
     "date": "2026-10-06",
@@ -16647,7 +16647,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.26"
+    "raw_value": "9.29"
   },
   {
     "date": "2026-10-07",
@@ -16687,7 +16687,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.16"
+    "raw_value": "9.18"
   },
   {
     "date": "2026-10-08",
@@ -16727,7 +16727,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.18"
+    "raw_value": "9.2"
   },
   {
     "date": "2026-10-09",
@@ -16737,7 +16737,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "361.0"
+    "raw_value": "362.0"
   },
   {
     "date": "2026-10-09",
@@ -16747,7 +16747,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_deaths_ONSRegByWeek",
-    "raw_value": "57.0"
+    "raw_value": "58.0"
   },
   {
     "date": "2026-10-09",
@@ -16777,7 +16777,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.25"
+    "raw_value": "9.27"
   },
   {
     "date": "2026-10-10",
@@ -16817,7 +16817,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.3"
+    "raw_value": "9.32"
   },
   {
     "date": "2026-10-11",
@@ -16867,7 +16867,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.2"
+    "raw_value": "9.23"
   },
   {
     "date": "2026-10-12",
@@ -16877,7 +16877,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "408.0"
+    "raw_value": "409.0"
   },
   {
     "date": "2026-10-12",
@@ -16907,7 +16907,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.35"
+    "raw_value": "9.38"
   },
   {
     "date": "2026-10-13",
@@ -16947,7 +16947,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.34"
+    "raw_value": "9.38"
   },
   {
     "date": "2026-10-14",
@@ -16957,7 +16957,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "382.0"
+    "raw_value": "384.0"
   },
   {
     "date": "2026-10-14",
@@ -16987,7 +16987,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.37"
+    "raw_value": "9.42"
   },
   {
     "date": "2026-10-14",
@@ -17007,7 +17007,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "361.0"
+    "raw_value": "360.0"
   },
   {
     "date": "2026-10-15",
@@ -17037,7 +17037,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.31"
+    "raw_value": "9.36"
   },
   {
     "date": "2026-10-16",
@@ -17047,7 +17047,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "355.0"
+    "raw_value": "356.0"
   },
   {
     "date": "2026-10-16",
@@ -17057,7 +17057,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_deaths_ONSRegByWeek",
-    "raw_value": "70.0"
+    "raw_value": "72.0"
   },
   {
     "date": "2026-10-16",
@@ -17087,7 +17087,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.26"
+    "raw_value": "9.31"
   },
   {
     "date": "2026-10-16",
@@ -17137,7 +17137,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.22"
+    "raw_value": "9.27"
   },
   {
     "date": "2026-10-18",
@@ -17187,7 +17187,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.23"
+    "raw_value": "9.29"
   },
   {
     "date": "2026-10-19",
@@ -17197,7 +17197,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "358.0"
+    "raw_value": "361.0"
   },
   {
     "date": "2026-10-19",
@@ -17227,7 +17227,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.1"
+    "raw_value": "9.17"
   },
   {
     "date": "2026-10-20",
@@ -17237,7 +17237,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "363.0"
+    "raw_value": "364.0"
   },
   {
     "date": "2026-10-20",
@@ -17267,7 +17267,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.94"
+    "raw_value": "9.02"
   },
   {
     "date": "2026-10-20",
@@ -17317,7 +17317,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.73"
+    "raw_value": "8.79"
   },
   {
     "date": "2026-10-22",
@@ -17327,7 +17327,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "360.0"
+    "raw_value": "361.0"
   },
   {
     "date": "2026-10-22",
@@ -17357,7 +17357,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.73"
+    "raw_value": "8.79"
   },
   {
     "date": "2026-10-23",
@@ -17367,7 +17367,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "317.0"
+    "raw_value": "318.0"
   },
   {
     "date": "2026-10-23",
@@ -17377,7 +17377,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_deaths_ONSRegByWeek",
-    "raw_value": "86.0"
+    "raw_value": "87.0"
   },
   {
     "date": "2026-10-23",
@@ -17407,7 +17407,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.58"
+    "raw_value": "8.64"
   },
   {
     "date": "2026-10-23",
@@ -17427,7 +17427,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "226.0"
+    "raw_value": "227.0"
   },
   {
     "date": "2026-10-24",
@@ -17457,7 +17457,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.34"
+    "raw_value": "8.4"
   },
   {
     "date": "2026-10-25",
@@ -17477,7 +17477,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "252.0"
+    "raw_value": "253.0"
   },
   {
     "date": "2026-10-25",
@@ -17507,7 +17507,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.24"
+    "raw_value": "8.29"
   },
   {
     "date": "2026-10-26",
@@ -17547,7 +17547,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.2"
+    "raw_value": "8.24"
   },
   {
     "date": "2026-10-26",
@@ -17597,7 +17597,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.15"
+    "raw_value": "8.18"
   },
   {
     "date": "2026-10-28",
@@ -17637,7 +17637,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.12"
+    "raw_value": "8.15"
   },
   {
     "date": "2026-10-29",
@@ -17647,7 +17647,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "325.0"
+    "raw_value": "326.0"
   },
   {
     "date": "2026-10-29",
@@ -17677,7 +17677,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.01"
+    "raw_value": "8.03"
   },
   {
     "date": "2026-10-30",
@@ -17687,7 +17687,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "276.0"
+    "raw_value": "277.0"
   },
   {
     "date": "2026-10-30",
@@ -17697,7 +17697,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_deaths_ONSRegByWeek",
-    "raw_value": "105.0"
+    "raw_value": "106.0"
   },
   {
     "date": "2026-10-30",
@@ -17727,7 +17727,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.9"
+    "raw_value": "7.92"
   },
   {
     "date": "2026-10-31",
@@ -17767,7 +17767,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.84"
+    "raw_value": "7.87"
   },
   {
     "date": "2026-11-01",
@@ -17797,7 +17797,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.79"
+    "raw_value": "7.82"
   },
   {
     "date": "2026-11-02",
@@ -17807,7 +17807,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "279.0"
+    "raw_value": "280.0"
   },
   {
     "date": "2026-11-02",
@@ -17817,7 +17817,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.58"
+    "raw_value": "7.61"
   },
   {
     "date": "2026-11-03",
@@ -17837,7 +17837,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.51"
+    "raw_value": "7.52"
   },
   {
     "date": "2026-11-03",
@@ -17857,7 +17857,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "307.0"
+    "raw_value": "308.0"
   },
   {
     "date": "2026-11-04",
@@ -17867,7 +17867,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.51"
+    "raw_value": "7.49"
   },
   {
     "date": "2026-11-05",
@@ -17877,7 +17877,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "314.0"
+    "raw_value": "323.0"
   },
   {
     "date": "2026-11-05",
@@ -17887,7 +17887,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.56"
+    "raw_value": "7.48"
   },
   {
     "date": "2026-11-06",
@@ -17897,7 +17897,17 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "304.0"
+    "raw_value": "315.0"
+  },
+  {
+    "date": "2026-11-06",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_deaths_ONSRegByWeek",
+    "raw_value": "125.0"
   },
   {
     "date": "2026-11-06",
@@ -17907,7 +17917,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.6"
+    "raw_value": "7.48"
   },
   {
     "date": "2026-11-06",
@@ -17927,7 +17937,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "202.0"
+    "raw_value": "207.0"
   },
   {
     "date": "2026-11-07",
@@ -17937,7 +17947,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.61"
+    "raw_value": "7.41"
   },
   {
     "date": "2026-11-08",
@@ -17957,7 +17967,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "231.0"
+    "raw_value": "241.0"
   },
   {
     "date": "2026-11-08",
@@ -17967,7 +17977,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.53"
+    "raw_value": "7.37"
   },
   {
     "date": "2026-11-09",
@@ -17977,7 +17987,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "287.0"
+    "raw_value": "325.0"
   },
   {
     "date": "2026-11-09",
@@ -17987,7 +17997,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.6"
+    "raw_value": "7.31"
   },
   {
     "date": "2026-11-10",
@@ -17997,7 +18007,17 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "189.0"
+    "raw_value": "354.0"
+  },
+  {
+    "date": "2026-11-10",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.3"
   },
   {
     "date": "2026-11-11",
@@ -18007,7 +18027,37 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "37.0"
+    "raw_value": "333.0"
+  },
+  {
+    "date": "2026-11-11",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.25"
+  },
+  {
+    "date": "2026-11-12",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "341.0"
+  },
+  {
+    "date": "2026-11-12",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.12"
   },
   {
     "date": "2026-11-12",
@@ -18020,7 +18070,277 @@
     "raw_value": "24910387"
   },
   {
+    "date": "2026-11-13",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "326.0"
+  },
+  {
+    "date": "2026-11-13",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_deaths_ONSRegByWeek",
+    "raw_value": "86.0"
+  },
+  {
+    "date": "2026-11-13",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.07"
+  },
+  {
+    "date": "2026-11-14",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "233.0"
+  },
+  {
+    "date": "2026-11-14",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.08"
+  },
+  {
+    "date": "2026-11-15",
+    "source": "BuDS",
+    "prevalence_proportion": 0.006060606060606061,
+    "prevalence_ratio": 165,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "prevalence",
+    "raw_value": "https://buds.org.uk/covid-19-risk-assessment-week-ending-15-november-2026/"
+  },
+  {
+    "date": "2026-11-15",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "279.0"
+  },
+  {
+    "date": "2026-11-15",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.04"
+  },
+  {
+    "date": "2026-11-16",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "356.0"
+  },
+  {
+    "date": "2026-11-16",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.01"
+  },
+  {
     "date": "2026-11-17",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "459.0"
+  },
+  {
+    "date": "2026-11-17",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.12"
+  },
+  {
+    "date": "2026-11-17",
+    "source": "disease.sh",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "cases",
+    "raw_value": "24910387"
+  },
+  {
+    "date": "2026-11-18",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "448.0"
+  },
+  {
+    "date": "2026-11-18",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.3"
+  },
+  {
+    "date": "2026-11-19",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "395.0"
+  },
+  {
+    "date": "2026-11-19",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.29"
+  },
+  {
+    "date": "2026-11-20",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "344.0"
+  },
+  {
+    "date": "2026-11-20",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.37"
+  },
+  {
+    "date": "2026-11-21",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "237.0"
+  },
+  {
+    "date": "2026-11-21",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.37"
+  },
+  {
+    "date": "2026-11-22",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "266.0"
+  },
+  {
+    "date": "2026-11-22",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.37"
+  },
+  {
+    "date": "2026-11-23",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "340.0"
+  },
+  {
+    "date": "2026-11-23",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "7.54"
+  },
+  {
+    "date": "2026-11-24",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "277.0"
+  },
+  {
+    "date": "2026-11-25",
+    "source": "UKHSA",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "56.0"
+  },
+  {
+    "date": "2026-11-27",
     "source": "disease.sh",
     "prevalence_proportion": null,
     "prevalence_ratio": null,
