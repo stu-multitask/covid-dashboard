@@ -792,6 +792,10 @@ class RPiMonitor:
                 err = e
         if data is None:
             self.base = None
+            # No RPi-Monitor and no avionics.conf on this Pi: hide the section entirely.
+            if not any(os.path.exists(p) for p in self.cfg.get("confs", [])) and \
+                    not os.path.isdir("/etc/rpimonitor"):
+                return None
             return {"ok": False, "groups": [],
                     "error": "RPi-Monitor not found (tried %s): %s" % (", ".join(cands), err)}
         try:
