@@ -10,6 +10,7 @@ Setup wizard for the ADS-B Pi feed dashboard.
   python3 setup.py --disable KEY   turn a configured feed off (kept in config)
   python3 setup.py --remove KEY    delete a feed from config
   python3 setup.py --set-id KEY VALUE   set a feed's station ID / UUID
+  python3 setup.py --rpimonitor off     hide the RPi-Monitor avionics section
   python3 setup.py --catalog       list the services the dashboard knows about
 
 Feeds can also be edited from the dashboard's Settings panel.
@@ -225,6 +226,9 @@ def wizard(cfg, auto=False):
             f["connections"] = [x.strip() for x in ask("Aggregator host:port to watch, comma separated").split(",") if x.strip()]
             cfg["feeds"].append(f)
 
+        rp = cfg.setdefault("rpimonitor", {"enabled": True, "url": "auto", "confs": []})
+        if confs:
+            rp["enabled"] = yesno("Show the RPi-Monitor avionics section on the dashboard?", rp.get("enabled", True))
         print("\n%sReceiver location%s (used for range and FR24 map link; blank = read from readsb)" % (B, X))
         lat = ask("Latitude", "" if cfg.get("lat") is None else str(cfg["lat"]))
         lon = ask("Longitude", "" if cfg.get("lon") is None else str(cfg["lon"]))
@@ -247,6 +251,7 @@ def main():
     ap.add_argument("--disable")
     ap.add_argument("--remove")
     ap.add_argument("--set-id", nargs=2, metavar=("KEY", "VALUE"))
+    ap.add_argument("--rpimonitor", choices=["on", "off"], help="show or hide the RPi-Monitor section")
     a = ap.parse_args()
 
     cfg = server.load_config()
@@ -280,6 +285,9 @@ def main():
             changed = True
     if a.remove:
         cfg["feeds"] = [f for f in cfg["feeds"] if f.get("key") != a.remove]
+        changed = True
+    if a.rpimonitor:
+        cfg.setdefault("rpimonitor", {"enabled": True, "url": "auto", "confs": []})["enabled"] = a.rpimonitor == "on"
         changed = True
     if a.set_id:
         f = find(cfg, a.set_id[0])

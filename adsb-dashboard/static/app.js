@@ -327,6 +327,7 @@
     if (!S.config) return;
     S.draft = JSON.parse(JSON.stringify(S.config));
     $("cfgTitle").value = S.draft.title || "";
+    $("cfgRpimon").checked = !S.draft.rpimonitor || S.draft.rpimonitor.enabled !== false;
     renderEditor();
     var sel = $("addSelect");
     sel.innerHTML = Object.keys(S.catalog).map(function (k) { return '<option value="' + k + '">' + esc(S.catalog[k].name) + "</option>"; }).join("") +
@@ -414,10 +415,10 @@
     S.draft.title = $("cfgTitle").value.trim() || "ADS-B Pi";
     $("saveMsg").textContent = "Saving…";
     fetch("api/config", { method: "POST", headers: { "Content-Type": "application/json" },
-                          body: JSON.stringify({ title: S.draft.title, feeds: S.draft.feeds }) })
+                          body: JSON.stringify({ title: S.draft.title, feeds: S.draft.feeds, rpimonitor_enabled: $("cfgRpimon").checked }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })
       .then(function () { $("saveMsg").textContent = "Saved ✓"; return loadConfig(); })
-      .then(function () { setTimeout(closeDrawer, 400); setTimeout(loadStatus, 1500); })
+      .then(function () { setTimeout(closeDrawer, 400); loadStatus(); })
       .catch(function (e) { $("saveMsg").textContent = "Save failed: " + e.message; });
   }
 

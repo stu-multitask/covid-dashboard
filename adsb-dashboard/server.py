@@ -778,6 +778,10 @@ class RPiMonitor:
     def snapshot(self):
         if not self.cfg.get("enabled", True):
             return None
+        # Only show the section when there's an avionics.conf (or other listed conf)
+        # to display - plain RPi-Monitor stats are already covered elsewhere.
+        if not any(os.path.exists(p) for p in self.cfg.get("confs", [])):
+            return None
         url = self.cfg.get("url") or "auto"
         cands = ([url.rstrip("/") + "/"] if url != "auto" else []) + self.CANDIDATES
         if self.base:
@@ -792,10 +796,6 @@ class RPiMonitor:
                 err = e
         if data is None:
             self.base = None
-            # No RPi-Monitor and no avionics.conf on this Pi: hide the section entirely.
-            if not any(os.path.exists(p) for p in self.cfg.get("confs", [])) and \
-                    not os.path.isdir("/etc/rpimonitor"):
-                return None
             return {"ok": False, "groups": [],
                     "error": "RPi-Monitor not found (tried %s): %s" % (", ".join(cands), err)}
         try:
@@ -838,6 +838,7 @@ class State:
         self.traffic = Traffic(cfg, self.history)
         self.system = System()
         self.resolver = Resolver()
+        cfg["rpimonitor"] = dict(DEFAULT_CONFIG["rpimonitor"], **(cfg.get("rpimonitor") or {}))
         self.rpimon = RPiMonitor(cfg)
         self.feeds = []
         self.sys = {}
@@ -853,7 +854,7 @@ class State:
             try:
                 if self.demo:
                     self.feeds, self.sys, self.traffic.snapshot = _demo_snapshot(self.cfg)
-                    self.rpimon_snap = _demo_rpimonitor()
+                    self.rpimon_snap = _demo_rpimonitor() if self.cfg["rpimonitor"].get("enabled", True) else None
                 else:
                     self.traffic.poll()
                     self.sys = self.system.snapshot()
@@ -1137,6 +1138,12 @@ def make_handler(state):
                     state.cfg["feeds"] = clean
                     if "title" in incoming:
                         state.cfg["title"] = str(incoming["title"])[:60]
+                    if "rpimonitor_enabled" in incoming:
+                        state.cfg.setdefault("rpimonitor", {})["enabled"] = bool(incoming["rpimonitor_enabled"])
+                        if not incoming["rpimonitor_enabled"]:
+                            state.rpimon_snap = None
+                        else:
+                            state.rpimon_snap = _demo_rpimonitor() if state.demo else state.rpimon.snapshot()
                     if not state.demo:
                         save_config(state.cfg)
                 return self._json({"ok": True})
