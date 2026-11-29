@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADS-B Pi Feeds</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23338ced' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+    <div>
+      <h1 id="title">ADS-B Pi</h1>
+      <div class="sub" id="subtitle">Connecting…</div>
+    </div>
+  </div>
+  <nav class="actions">
+    <div id="localLinks" class="locallinks"></div>
+    <button id="themeBtn" class="btn ghost" title="Toggle light / dark" aria-label="Toggle theme">
+      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+    <button id="settingsBtn" class="btn">
+      <svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" transform="translate(-1 0)"/></svg>
+      Settings
+    </button>
+  </nav>
+</header>
+
+<main>
+  <div id="banner" class="banner" hidden></div>
+
+  <section class="kpis" id="kpis" aria-label="Traffic summary"></section>
+
+  <section class="charts">
+    <article class="card chart-card">
+      <header class="card-h">
+        <h2>Unique aircraft per hour</h2>
+        <div class="seg" role="tablist" id="hourRange">
+          <button data-n="24" class="on">24h</button><button data-n="48">48h</button>
+        </div>
+      </header>
+      <div class="chart" id="hourChart"></div>
+    </article>
+    <article class="card chart-card">
+      <header class="card-h">
+        <h2>Unique aircraft per day</h2>
+        <div class="seg" role="tablist" id="dayRange">
+          <button data-n="14" class="on">14d</button><button data-n="30">30d</button>
+        </div>
+      </header>
+      <div class="chart" id="dayChart"></div>
+    </article>
+  </section>
+
+  <section class="feeds-section">
+    <div class="section-h">
+      <h2>Feeds</h2>
+      <div id="feedSummary" class="feed-summary"></div>
+    </div>
+    <div class="feeds" id="feeds"></div>
+  </section>
+
+  <section class="card system" id="system" aria-label="Raspberry Pi"></section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<div class="tooltip" id="tip" role="tooltip" hidden></div>
+
+<!-- Settings drawer -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Settings" hidden>
+  <header class="drawer-h">
+    <h2>Feed settings</h2>
+    <button class="btn ghost" id="closeDrawer" aria-label="Close">✕</button>
+  </header>
+  <div class="drawer-body">
+    <label class="field"><span>Dashboard title</span><input id="cfgTitle"></label>
+    <p class="hint">Turn feeds on or off, fill in your station IDs so the map and stats links work, or add a new one.
+      Changes are saved to <code>config.json</code> on the Pi.</p>
+    <div id="feedEditor"></div>
+    <div class="add-row">
+      <select id="addSelect"></select>
+      <button class="btn" id="addBtn">Add feed</button>
+    </div>
+  </div>
+  <footer class="drawer-f">
+    <span id="saveMsg" class="hint"></span>
+    <button class="btn ghost" id="cancelBtn">Cancel</button>
+    <button class="btn primary" id="saveBtn">Save</button>
+  </footer>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>
