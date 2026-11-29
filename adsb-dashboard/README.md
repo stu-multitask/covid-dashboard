@@ -38,10 +38,10 @@ RPi-Monitor, tar1090, SkyAware and graphs1090).
 
 ## Working with RPi-Monitor and avionics.conf
 
-The dashboard sits alongside RPi-Monitor (port 8888) and doesn't replace it.
+The dashboard sits alongside RPi-Monitor and doesn't replace it. RPi-Monitor is found automatically on port 80 or 8888.
 
-- It reads `http://127.0.0.1:8888/dynamic.json` and `static.json`, and shows only the values defined in
-  `/etc/rpimonitor/template/avionics.conf`. The groups and labels come from the `web.status…content…name/line` entries.
+- It reads RPi-Monitor's `dynamic.json` and `static.json`, and shows only the values defined in
+  `/etc/rpimonitor/template/avionics.conf`. The groups and labels come from the `web.status…content…title/line` entries. Table rows keep their first column as the label, and `Label(data.x, "==…", "active", "success")` badges are shown as the same green/red badges.
 - **The setup wizard scans `avionics.conf`** (and any template in `/etc/rpimonitor/template/` with
   "avionics", "adsb" or "feeder" in its name) for feed URLs. It picks up your feed UUIDs, the FR24 radar number,
   the FlightAware site ID and username, the AirNav station serial, and so on, so you don't have to type them again.

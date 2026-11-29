@@ -60,7 +60,7 @@ DEFAULT_CONFIG = {
     # listed .conf files (e.g. your avionics.conf) are shown in their own section.
     "rpimonitor": {
         "enabled": True,
-        "url": "http://127.0.0.1:8888/",
+        "url": "auto",   # "auto" tries port 80 then 8888
         "confs": ["/etc/rpimonitor/template/avionics.conf"],
     },
     "feeds": [],
@@ -74,7 +74,12 @@ def load_config():
     cfg = json.loads(json.dumps(DEFAULT_CONFIG))
     if os.path.exists(CONFIG_PATH):
         with open(CONFIG_PATH) as f:
-            cfg.update(json.load(f))
+            user = json.load(f)
+        if isinstance(user.get("rpimonitor"), dict):
+            user["rpimonitor"] = dict(DEFAULT_CONFIG["rpimonitor"], **user["rpimonitor"])
+        cfg.update(user)
+    if not any(l.get("probe") for l in cfg.get("local_links", [])):
+        cfg["local_links"] = LOCAL_LINKS
     return cfg
 
 
@@ -255,6 +260,24 @@ def established_remotes():
     return remotes
 
 
+def probe_local_links(links):
+    """Return the local links whose probe URL answers (deduplicated by label)."""
+    out, labels = [], set()
+    for l in links:
+        if l.get("label") in labels:
+            continue
+        probe = l.get("probe")
+        if probe:
+            try:
+                with urllib.request.urlopen(probe, timeout=2) as r:
+                    r.read(64)
+            except Exception:
+                continue
+        out.append({"label": l["label"], "url": l["url"]})
+        labels.add(l["label"])
+    return out
+
+
 class Resolver:
     def __init__(self):
         self.cache = {}
@@ -305,11 +328,16 @@ def integration_fr24():
     add("Radar", "feed_alias")
     add("Feed", "feed_status")
     add("Aircraft tracked", "feed_num_ac_tracked")
+    add("ADS-B", "feed_num_ac_adsb_tracked")
+    add("Non-ADS-B", "feed_num_ac_non_adsb_tracked")
     add("MLAT", "mlat-ok")
-    add("Receiver", "rx_connected")
+    add("Receiver", "last_rx_connect_status")
+    add("Mode", "feed_current_mode")
     add("Version", "build_version")
     ok = str(d.get("feed_status", "")).lower() in ("connected", "ok")
-    return {"metrics": metrics, "ok": ok, "alias": d.get("feed_alias")}
+    # NB: monitor.json also contains the private sharing key (fr24key) - never pass it on.
+    return {"metrics": metrics, "ok": ok, "alias": d.get("feed_alias"),
+            "radar_id": d.get("feed_legacy_id")}
 
 
 def integration_pfclient():
@@ -359,7 +387,10 @@ def check_feeds(feeds, resolver):
                 port = int(port)
             except ValueError:
                 continue
-            ok = bool(resolver.ips(host) & remote_ips.get(port, set()))
+            if host in ("*", ""):
+                ok = bool(remote_ips.get(port))
+            else:
+                ok = bool(resolver.ips(host) & remote_ips.get(port, set()))
             checks.append({"kind": "connection", "name": ep, "ok": ok,
                            "state": "connected" if ok else "no connection"})
         extra = None
@@ -565,9 +596,53 @@ def _clean_label(text):
     return re.sub(r"\s+", " ", t).strip(" :=-|,")
 
 
+def _split_args(s):
+    """Split the argument list of a JS call on top-level commas."""
+    out, cur, q, depth = [], "", None, 0
+    for ch in s:
+        if q:
+            cur += ch
+            if ch == q:
+                q = None
+            continue
+        if ch in "'\"":
+            q = ch
+        elif ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+            continue
+        cur += ch
+    out.append(cur.strip())
+    return out
+
+
+def _unquote(s):
+    s = s.strip()
+    return s[1:-1] if len(s) >= 2 and s[0] == s[-1] and s[0] in "'\"" else s
+
+
+def _line_label(expr):
+    """Best label for a status line: the first table cell, else the text
+    just before the first data.<key>."""
+    m = re.search(r"<td[^>]*>(.*?)</td>", expr, re.S)
+    if m and _clean_label(m.group(1)):
+        return _clean_label(m.group(1))
+    first = re.search(r"data\.\w+", expr)
+    lits = re.findall(r"(['\"])(.*?)\1", expr[:first.start()] if first else expr)
+    return _clean_label(lits[-1][1]) if lits else ""
+
+
 def parse_rpimonitor_conf(text):
     """Pull the value names and the status-page layout out of an RPi-Monitor
-    template. Returns [{title, items: [{key, label}]}]."""
+    template (e.g. avionics.conf).
+
+    Returns [{title, rows: [{label, values: [{key, rules}]}]}] where rules come
+    from RPi-Monitor's Label(data.x, "==8080", "active", "success") calls so the
+    dashboard can show the same green/red badges RPi-Monitor does."""
     names, titles, lines = [], {}, {}
     for raw in text.splitlines():
         line = raw.strip()
@@ -575,48 +650,101 @@ def parse_rpimonitor_conf(text):
             continue
         k, _, v = line.partition("=")
         k = k.strip()
-        m = re.match(r"(?:dynamic|static)\.\d+\.name$", k)
-        if m:
+        if re.match(r"(?:dynamic|static)\.\d+\.name$", k):
             names += [n.strip() for n in v.split(",") if n.strip()]
             continue
         m = re.match(r"web\.status\.(\d+)\.content\.(\d+)\.(name|title)$", k)
         if m:
-            titles[(int(m.group(1)), int(m.group(2)))] = _clean_label(v)
+            titles[(int(m.group(1)), int(m.group(2)))] = _clean_label(_unquote(v))
             continue
         m = re.match(r"web\.status\.(\d+)\.content\.(\d+)\.line\.(\d+)$", k)
         if m:
             lines.setdefault((int(m.group(1)), int(m.group(2))), []).append((int(m.group(3)), v))
+
     groups, used = [], set()
     for blk in sorted(set(titles) | set(lines)):
-        items = []
+        rows = []
         for _, expr in sorted(lines.get(blk, [])):
-            # A label is the string literal just before data.<key>, e.g.
-            #   "Aircraft tracked: <b>"+data.fr24_ac+"</b>"
+            keys = []
             for m in re.finditer(r"data\.(\w+)", expr):
-                key = m.group(1)
-                if key in used:
-                    continue
-                before = expr[:m.start()]
-                lits = re.findall(r"(['\"])(.*?)\1", before)
-                label = _clean_label(lits[-1][1]) if lits else ""
-                items.append({"key": key, "label": label or key.replace("_", " ").capitalize()})
+                if m.group(1) not in keys:
+                    keys.append(m.group(1))
+            label = _line_label(expr)
+            if not keys:
+                # A row with no live value (e.g. a feed RPi-Monitor only links to)
+                if "<td" in expr and label:
+                    rows.append({"label": label, "values": []})
+                continue
+            values = []
+            for key in keys:
+                rules = []
+                for lm in re.finditer(r"Label\(\s*data\.%s\s*,(.*?)\)" % re.escape(key), expr):
+                    a = _split_args(lm.group(1))
+                    if len(a) >= 2:
+                        rules.append({"cond": _unquote(a[0]), "text": _unquote(a[1]),
+                                      "cls": _unquote(a[2]) if len(a) > 2 else ""})
+                values.append({"key": key, "rules": rules})
                 used.add(key)
-        if items:
-            groups.append({"title": titles.get(blk) or "RPi-Monitor", "items": items})
+            rows.append({"label": label or keys[0].replace("_", " ").capitalize(), "values": values})
+        if rows:
+            groups.append({"title": titles.get(blk) or "RPi-Monitor", "rows": rows})
     rest = [n for n in names if n not in used]
     if rest:
         groups.append({"title": "Other values" if groups else "Avionics",
-                       "items": [{"key": n, "label": n.replace("_", " ").capitalize()} for n in rest]})
+                       "rows": [{"label": n.replace("_", " ").capitalize(),
+                                 "values": [{"key": n, "rules": []}]} for n in rest]})
     return groups
 
 
+def _rule_matches(value, cond):
+    """Evaluate an RPi-Monitor Label condition such as ==8080 or !='active'."""
+    m = re.match(r"\s*(==|!=|>=|<=|>|<)\s*(.*)$", cond or "")
+    if not m:
+        return False
+    op, rhs = m.group(1), _unquote(m.group(2))
+    lhs = "" if value is None else str(value).strip()
+    try:
+        a, b = float(lhs), float(rhs)
+    except ValueError:
+        a, b = lhs, rhs
+        if op in (">", "<", ">=", "<="):
+            return False
+    return {"==": a == b, "!=": a != b, ">": a > b, "<": a < b, ">=": a >= b, "<=": a <= b}[op]
+
+
+def render_rpimonitor(groups, data):
+    out = []
+    for g in groups:
+        rows = []
+        for r in g["rows"]:
+            vals = []
+            for v in r["values"]:
+                val = data.get(v["key"])
+                badge = None
+                for rule in v["rules"]:
+                    if _rule_matches(val, rule["cond"]):
+                        badge = {"text": rule["text"], "cls": rule["cls"]}
+                        break
+                vals.append({"key": v["key"], "value": val, "badge": badge,
+                             "missing": v["key"] not in data})
+            if r["values"] and all(v["missing"] for v in vals):
+                continue
+            rows.append({"label": r["label"], "values": vals})
+        if rows:
+            out.append({"title": g["title"], "rows": rows})
+    return out
+
+
 class RPiMonitor:
+    CANDIDATES = ["http://127.0.0.1/", "http://127.0.0.1:8888/"]
+
     def __init__(self, cfg):
         self.cfg = cfg.get("rpimonitor") or {}
         self._layout = (None, [])
+        self.base = None
 
     def layout(self):
-        sig, parts = [], []
+        sig = []
         for path in self.cfg.get("confs", []):
             try:
                 sig.append((path, os.path.getmtime(path)))
@@ -629,27 +757,44 @@ class RPiMonitor:
             self._layout = (sig, groups)
         return self._layout[1]
 
+    def _fetch(self, base):
+        d = fetch_json(base + "dynamic.json", timeout=3)
+        if not isinstance(d, dict):
+            raise ValueError("not RPi-Monitor")
+        return d
+
     def snapshot(self):
         if not self.cfg.get("enabled", True):
             return None
-        base = self.cfg.get("url", "http://127.0.0.1:8888/").rstrip("/") + "/"
-        data = {}
+        url = self.cfg.get("url") or "auto"
+        cands = ([url.rstrip("/") + "/"] if url != "auto" else []) + self.CANDIDATES
+        if self.base:
+            cands = [self.base] + [c for c in cands if c != self.base]
+        data, err = None, None
+        for base in cands:
+            try:
+                data = self._fetch(base)
+                self.base = base
+                break
+            except Exception as e:
+                err = e
+        if data is None:
+            self.base = None
+            return {"ok": False, "groups": [],
+                    "error": "RPi-Monitor not found (tried %s): %s" % (", ".join(cands), err)}
         try:
-            data.update(fetch_json(base + "static.json", timeout=3))
+            static = fetch_json(self.base + "static.json", timeout=3)
+            if isinstance(static, dict):
+                data = dict(static, **data)
         except Exception:
             pass
-        try:
-            data.update(fetch_json(base + "dynamic.json", timeout=3))
-        except Exception as e:
-            return {"ok": False, "error": "RPi-Monitor not reachable at %s (%s)" % (base, e), "groups": []}
-        groups = []
-        for g in self.layout():
-            items = [{"label": i["label"], "key": i["key"], "value": data.get(i["key"])}
-                     for i in g["items"] if i["key"] in data]
-            if items:
-                groups.append({"title": g["title"], "items": items})
-        return {"ok": True, "groups": groups, "has_conf": bool(self._layout[1]),
+        port = urlparse(self.base).port
+        return {"ok": True, "groups": render_rpimonitor(self.layout(), data),
+                "has_conf": bool(self._layout[1]), "port": port,
                 "confs": [p for p in self.cfg.get("confs", []) if os.path.exists(p)]}
+
+
+_PLACEHOLDER = re.compile(r"your|username|example|xxxx|^0{8}-", re.I)
 
 
 def scan_confs_for_ids(paths):
@@ -657,16 +802,12 @@ def scan_confs_for_ids(paths):
     text = "\n".join(read_text(p, "") or "" for p in paths)
     found = {}
     for key, t in CATALOG.items():
-        for pat in t.get("id_patterns", []):
-            m = re.search(pat, text)
-            if m:
-                found.setdefault(key, {})["id"] = m.group(1)
-                break
-        for pat in t.get("user_patterns", []):
-            m = re.search(pat, text)
-            if m:
-                found.setdefault(key, {})["user"] = m.group(1)
-                break
+        for field, pats in (("id", t.get("id_patterns", [])), ("user", t.get("user_patterns", []))):
+            for pat in pats:
+                vals = [v for v in re.findall(pat, text) if not _PLACEHOLDER.search(v)]
+                if vals:
+                    found.setdefault(key, {})[field] = vals[0]
+                    break
     return found
 
 # --------------------------------------------------------------------------- #
@@ -685,9 +826,12 @@ class State:
         self.feeds = []
         self.sys = {}
         self.rpimon_snap = None
+        self.local_links = [] if not demo else [
+            {"label": l["label"], "url": l["url"]} for l in cfg.get("local_links", [])
+            if ":8888" not in l["url"] and "1090/" not in l["url"]]
 
     def loop(self):
-        last_prune = 0
+        last_prune = last_links = 0
         while True:
             t0 = time.time()
             try:
@@ -699,6 +843,9 @@ class State:
                     self.sys = self.system.snapshot()
                     self.feeds = check_feeds(self.cfg.get("feeds", []), self.resolver)
                     self.rpimon_snap = self.rpimon.snapshot()
+                    if time.time() - last_links > 600:
+                        self.local_links = probe_local_links(self.cfg.get("local_links", []))
+                        last_links = time.time()
                     if time.time() - last_prune > 86400:
                         self.history.prune(self.cfg.get("history_days", 90))
                         last_prune = time.time()
@@ -718,6 +865,7 @@ class State:
             "today": today["days"][-1],
             "feeds": self.feeds,
             "rpimonitor": self.rpimon_snap,
+            "local_links": self.local_links,
         }
 
 
@@ -799,30 +947,77 @@ def _demo_snapshot(cfg):
     return feeds, sysinfo, traffic
 
 
-DEMO_AVIONICS_CONF = """
-dynamic.1.name=fr24_status,fr24_ac
-dynamic.2.name=piaware_status,fa_mlat
-dynamic.3.name=adsbx_status,airplanes_status,rbfeeder_status
-dynamic.4.name=ac_total,ac_pos,msgs
-web.status.1.content.1.name=Receiver
-web.status.1.content.1.line.1="Aircraft: <b>"+data.ac_total+"</b> - with position: <b>"+data.ac_pos+"</b>"
-web.status.1.content.1.line.2="Messages: <b>"+data.msgs+"</b>"
-web.status.1.content.2.name=Feeders
-web.status.1.content.2.line.1="FR24: "+data.fr24_status+" Aircraft tracked: "+data.fr24_ac
-web.status.1.content.2.line.2="PiAware: "+data.piaware_status+" MLAT: "+data.fa_mlat
-web.status.1.content.2.line.3="ADSBx: "+data.adsbx_status+" airplanes.live: "+data.airplanes_status+" AirNav: "+data.rbfeeder_status
+DEMO_AVIONICS_CONF = r"""
+dynamic.20.name=dump1090
+dynamic.20.source=netstat -nlt
+dynamic.20.regexp=tcp .*:(8080).*LISTEN
+
+dynamic.21.name=fr24
+dynamic.21.source=netstat -nlt
+dynamic.21.regexp=tcp .*:(8754).*LISTEN
+
+dynamic.22.name=adsbexchange
+dynamic.22.source=systemctl is-active adsbexchange-feed
+dynamic.22.regexp=(.*)
+
+dynamic.23.name=airplaneslive
+dynamic.23.source=systemctl is-active airplaneslive-feed
+dynamic.23.regexp=(.*)
+
+dynamic.24.name=rbfeeder
+dynamic.24.source=systemctl is-active rbfeeder
+dynamic.24.regexp=(.*)
+
+static.20.name=dump1090ver
+static.20.source=dump1090-fa --help 2>&1
+static.20.regexp=dump1090-fa (\S*)
+
+static.21.name=fr24ver
+static.21.source=fr24feed --help 2>&1
+static.21.regexp=Version: (\S*)
+
+static.22.name=rbfeederver
+static.22.source=rbfeeder --help 2>&1 | grep "Version "
+static.22.regexp=Version (\S*)
+
+web.status.1.content.3.title="Avionics - Feeder Status"
+web.status.1.content.3.icon=daemons.png
+web.status.1.content.3.line.1="<table class='table'><thead><tr><th>Service</th><th>Raw Feed / Local</th><th>Status</th><th>Version</th><th>Online Stats Page</th></tr></thead><tbody>"
+
+web.status.1.content.3.line.2="<tr>"
+web.status.1.content.3.line.3="<td><a href='https://flightaware.com/adsb/piaware/' target=_blank>FlightAware (dump1090-fa)</a></td><td><a href='http://127.0.0.1:8080/' target=_blank>SkyAware Map</a></td><td>"+Label(data.dump1090,"==8080","active","success")+Label(data.dump1090,"!=8080","inactive","danger")+"</td><td>"+data.dump1090ver+"</td><td><a href='https://flightaware.com/adsb/stats/user/YOUR_USERNAME' target=_blank>FlightAware Stats</a></td>"
+web.status.1.content.3.line.4="</tr>"
+
+web.status.1.content.3.line.5="<tr>"
+web.status.1.content.3.line.6="<td><a href='https://www.flightradar24.com/' target=_blank>FlightRadar24</a></td><td><a href='http://127.0.0.1:8754' target=_blank>Local Status</a></td><td>"+Label(data.fr24,"==8754","active","success")+Label(data.fr24,"!=8754","inactive","danger")+"</td><td>"+data.fr24ver+"</td><td><a href='https://www.flightradar24.com/account/data-sharing' target=_blank>FR24 My Data Sharing</a></td>"
+web.status.1.content.3.line.7="</tr>"
+
+web.status.1.content.3.line.8="<tr>"
+web.status.1.content.3.line.9="<td><a href='https://www.adsbexchange.com/' target=_blank>ADS-B Exchange</a></td><td>n/a</td><td>"+Label(data.adsbexchange,"=='active'","active","success")+Label(data.adsbexchange,"!='active'","inactive","danger")+"</td><td>n/a</td><td><a href='https://www.adsbexchange.com/myip/' target=_blank>My Feed Status</a></td>"
+web.status.1.content.3.line.10="</tr>"
+
+web.status.1.content.3.line.11="<tr>"
+web.status.1.content.3.line.12="<td><a href='https://airplanes.live/' target=_blank>airplanes.live</a></td><td>n/a</td><td>"+Label(data.airplaneslive,"=='active'","active","success")+Label(data.airplaneslive,"!='active'","inactive","danger")+"</td><td>n/a</td><td><a href='https://airplanes.live/myfeed' target=_blank>My Feed Status</a></td>"
+web.status.1.content.3.line.13="</tr>"
+
+web.status.1.content.3.line.14="<tr>"
+web.status.1.content.3.line.15="<td><a href='https://www.airnavradar.com/' target=_blank>AirNav Radar</a></td><td>n/a</td><td>"+Label(data.rbfeeder,"=='active'","active","success")+Label(data.rbfeeder,"!='active'","inactive","danger")+"</td><td>"+data.rbfeederver+"</td><td><a href='https://www.airnavradar.com/coverage-map/stations' target=_blank>Station Status</a></td>"
+web.status.1.content.3.line.16="</tr>"
+
+web.status.1.content.3.line.17="<tr>"
+web.status.1.content.3.line.18="<td><a href='https://www.planespotters.net/' target=_blank>Planespotters.net</a></td><td>n/a</td><td>-</td><td>n/a</td><td><a href='https://www.planespotters.net/feed/status/00000000-0000-4000-8000-000000000000' target=_blank>Feed Status</a></td>"
+web.status.1.content.3.line.19="</tr>"
+
+web.status.1.content.3.line.20="</tbody></table>"
 """
 
 
 def _demo_rpimonitor():
-    vals = {"fr24_status": "connected", "fr24_ac": random.randint(55, 70), "piaware_status": "running",
-            "fa_mlat": "synchronized", "adsbx_status": "active", "airplanes_status": "active",
-            "rbfeeder_status": "active", "ac_total": random.randint(58, 66), "ac_pos": random.randint(44, 50),
-            "msgs": 1834567}
-    groups = [{"title": g["title"], "items": [dict(i, value=vals.get(i["key"])) for i in g["items"]]}
-              for g in parse_rpimonitor_conf(DEMO_AVIONICS_CONF)]
-    return {"ok": True, "groups": groups, "has_conf": True,
-            "confs": ["/etc/rpimonitor/template/avionics.conf"]}
+    vals = {"dump1090": "8080", "fr24": "8754", "adsbexchange": "active", "airplaneslive": "active",
+            "rbfeeder": "active", "dump1090ver": "11.1~bpo12+1", "fr24ver": "1.0.57-1",
+            "rbfeederver": "1.0.10"}
+    return {"ok": True, "groups": render_rpimonitor(parse_rpimonitor_conf(DEMO_AVIONICS_CONF), vals),
+            "has_conf": True, "port": None, "confs": ["/etc/rpimonitor/template/avionics.conf"]}
 
 
 def demo_config():
@@ -833,8 +1028,8 @@ def demo_config():
     ids = {"adsbexchange": "1b2c3d4e-0000-4a5b-8c9d-0e1f2a3b4c5d",
            "airplaneslive": "9f8e7d6c-0000-4b5a-9c8d-7e6f5a4b3c2d",
            "flightaware": "123456", "flightradar24": "45678",
-           "airnavradar": "EXTRPI012345", "adsbfi": "5a6b7c8d-0000-4e9f-a0b1-c2d3e4f5a6b7",
-           "planefinder": "98765"}
+           "airnavradar": "EXTRPI012345", "opensky": "",
+           "planespotters": "00000000-0000-4000-8000-000000000000"}
     for k in ids:
         f = new_feed_from_template(k)
         f["id"] = ids[k]

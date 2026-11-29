@@ -181,7 +181,7 @@
       counts[st]++;
       var ex = L.extra || {};
       var checks = (L.checks || []).map(function (c) {
-        var label = c.kind === "connection" ? "→ " + c.name.split(":")[0] + ":" + c.name.split(":")[1] : c.name;
+        var hp = c.name.split(":"), label = c.kind === "connection" ? "→ " + (hp[0] === "*" ? "any server" : hp[0]) + ":" + hp[1] : c.name;
         var s = c.state + (c.since_s ? " · " + fmtDur(c.since_s) : "");
         return '<li><span class="dot ' + (c.ok ? "ok" : "bad") + '"></span><span class="n" title="' + esc(c.kind + ": " + c.name) + '">' +
           esc(label) + '</span><span class="s">' + esc(s) + "</span></li>";
@@ -203,7 +203,8 @@
         return '<a class="btn sm' + (primary ? " primary" : "") + '" href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
           (primary ? ICON.map : "") + esc(label) + (primary ? "" : " " + ICON.ext) + "</a>";
       }).join("");
-      var id = f.id ? '<div class="feed-id" title="Click to copy: ' + esc(f.id) + '" data-copy="' + esc(f.id) + '">' + esc(f.id) + "</div>"
+      var needsId = Object.keys(f.links || {}).some(function (k) { return /\{(id|user)\}/.test(f.links[k]); });
+      var id = !f.id && !needsId ? "" : f.id ? '<div class="feed-id" title="Click to copy: ' + esc(f.id) + '" data-copy="' + esc(f.id) + '">' + esc(f.id) + "</div>"
                     : '<div class="feed-id missing" data-open="1">Add station ID →</div>';
       return '<article class="card feed" style="--feed-color:' + esc(f.color || "#257de0") + '">' +
         '<div class="feed-h"><div style="min-width:0"><h3>' + esc(f.name) + "</h3>" + id + "</div>" +
@@ -275,26 +276,29 @@
     if (String(v).trim() !== "" && !isNaN(n)) return fmtVal(n);
     return String(v).replace(/<[^>]+>/g, "");
   }
+  var BADGE = { success: "ok", danger: "down", important: "down", warning: "warn", info: "unknown", "default": "unknown" };
   function renderRpiMonitor() {
     var r = S.status.rpimonitor, el = $("rpimon");
     if (!r) { el.hidden = true; return; }
-    var rpUrl = "http://" + HOST + ":8888/";
+    var rpUrl = "http://" + HOST + (r.port && r.port !== 80 ? ":" + r.port : "") + "/";
     var head = '<div class="sys-h"><h2>RPi-Monitor' + (r.has_conf ? " · avionics" : "") + '</h2><span class="meta">' +
-      '<a href="' + rpUrl + '" target="_blank" rel="noopener">Status</a> · <a href="' + rpUrl + 'statistics.html" target="_blank" rel="noopener">Statistics</a></span></div>';
-    if (!r.ok) {
-      el.hidden = false;
-      el.innerHTML = head + '<p class="hint">' + esc(r.error) + "</p>";
-      return;
-    }
+      (r.ok ? '<a href="' + rpUrl + '" target="_blank" rel="noopener">Status</a> · <a href="' + rpUrl + 'statistics.html" target="_blank" rel="noopener">Statistics</a>' : "") + "</span></div>";
+    el.hidden = false;
+    if (!r.ok) { el.innerHTML = head + '<p class="hint">' + esc(r.error) + "</p>"; return; }
     if (!r.groups.length) {
-      el.hidden = false;
       el.innerHTML = head + '<p class="hint">RPi-Monitor is running, but no avionics values were found. Check that <code>rpimonitor.confs</code> in config.json points at your avionics.conf.</p>';
       return;
     }
-    el.hidden = false;
     el.innerHTML = head + '<div class="rp-groups">' + r.groups.map(function (g) {
-      return '<div class="rp-group"><h3>' + esc(g.title) + "</h3>" + g.items.map(function (i) {
-        return '<div class="rp-row"><span>' + esc(i.label) + '</span><b title="' + esc(i.key) + '">' + esc(fmtVal(i.value)) + "</b></div>";
+      return '<div class="rp-group"><h3>' + esc(g.title) + "</h3>" + g.rows.map(function (row) {
+        var vals = row.values.map(function (v) {
+          if (v.badge) {
+            var cls = BADGE[v.badge.cls] || "unknown";
+            return '<span class="pill ' + cls + '">' + (ICON[cls] || "") + esc(v.badge.text) + "</span>";
+          }
+          return '<b title="' + esc(v.key) + '">' + esc(fmtVal(v.value)) + "</b>";
+        }).join("");
+        return '<div class="rp-row"><span>' + esc(row.label) + '</span><div class="rp-vals">' + (vals || '<b class="muted">–</b>') + "</div></div>";
       }).join("") + "</div>";
     }).join("") + "</div>";
   }
@@ -312,7 +316,7 @@
     else b.hidden = true;
   }
   function renderLocalLinks() {
-    var links = (S.config && S.config.local_links) || [];
+    var links = (S.status && S.status.local_links) || [];
     $("localLinks").innerHTML = links.map(function (l) {
       return '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + esc(l.url.replace("{host}", HOST)) + '">' + esc(l.label) + "</a>";
     }).join("");
@@ -428,7 +432,7 @@
   function loadStatus() {
     return getJSON("api/status").then(function (st) {
       S.status = st; S.lastOk = Date.now();
-      renderHeader(); renderKpis(); renderFeeds(); renderRpiMonitor(); renderSystem();
+      renderHeader(); renderLocalLinks(); renderKpis(); renderFeeds(); renderRpiMonitor(); renderSystem();
     }).catch(function () {
       if (S.status) renderHeader();
       else $("subtitle").innerHTML = '<span class="live stale"></span>Can’t reach the dashboard service';

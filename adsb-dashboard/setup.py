@@ -21,6 +21,7 @@ import argparse
 import configparser
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -70,6 +71,25 @@ def detect_id(t):
     return ""
 
 
+def live_ids():
+    """IDs the running feeders report about themselves."""
+    out = {}
+    try:  # PiAware: site_url = https://flightaware.com/adsb/stats/user/<user>#stats-<site>
+        d = server.fetch_json("/run/piaware/status.json")
+        m = re.search(r"/user/([^#/]+)#stats-(\d+)", d.get("site_url", ""))
+        if m:
+            out["flightaware"] = {"user": m.group(1), "id": m.group(2)}
+    except Exception:
+        pass
+    try:  # fr24feed: feed_legacy_id is the number in the feed-stats URL
+        d = server.fetch_json("http://127.0.0.1:8754/monitor.json")
+        if d.get("feed_legacy_id"):
+            out["flightradar24"] = {"id": str(d["feed_legacy_id"])}
+    except Exception:
+        pass
+    return out
+
+
 def rpimonitor_confs(cfg):
     """The avionics.conf (and any other non-stock RPi-Monitor templates) to scan."""
     paths = list((cfg.get("rpimonitor") or {}).get("confs", []))
@@ -90,13 +110,15 @@ def detect(cfg):
     containers = set(server.docker_containers().keys())
     confs = rpimonitor_confs(cfg)
     from_conf = server.scan_confs_for_ids(confs)
+    live = live_ids()
     found = {}
     for key, t in CATALOG.items():
         hit = [u for u in t.get("services", []) if u in units]
         hit += [c for c in t.get("containers", []) if c in containers]
-        c = from_conf.get(key, {})
+        c = dict(from_conf.get(key, {}))
+        c.update({k: v for k, v in live.get(key, {}).items() if v})
         if c:
-            hit.append("avionics.conf")
+            hit.append("avionics.conf / feeder status")
         found[key] = {"present": bool(hit), "via": hit, "id": detect_id(t) or c.get("id", ""),
                       "user": c.get("user", "")}
     return found, confs

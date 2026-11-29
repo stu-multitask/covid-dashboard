@@ -45,7 +45,7 @@ CATALOG = {
         "id_patterns": [r"airplanes\.live/[^\s\"\']*[?&]feed=([0-9a-fA-F-]{8,})"],
         "name": "airplanes.live",
         "color": "#257de0",
-        "services": ["airplanes-feed", "airplanes-mlat"],
+        "services": ["airplanes-feed", "airplanes-mlat", "airplaneslive-feed", "airplaneslive-mlat"],
         "containers": [],
         "connections": ["feed.airplanes.live:30004", "feed.airplanes.live:31090"],
         "id_label": "Feed UUID",
@@ -61,7 +61,7 @@ CATALOG = {
         "color": "#00b894",
         "services": ["piaware"],
         "containers": ["piaware"],
-        "connections": ["piaware.flightaware.com:1200"],
+        "connections": ["*:1200"],   # FlightAware uses port 1200 only
         "integration": "piaware",
         "id_label": "Site ID",
         "user_label": "FlightAware username",
@@ -70,7 +70,7 @@ CATALOG = {
         "links": {
             "Map": "https://flightaware.com/live/",
             "My stats": "https://flightaware.com/adsb/stats/user/{user}#stats-{id}",
-            "SkyAware (local)": "http://{host}/skyaware/",
+            "SkyAware (local)": "http://{host}:8080/",
         },
     },
     "flightradar24": {
@@ -81,11 +81,12 @@ CATALOG = {
         "containers": ["fr24"],
         "connections": [],
         "integration": "fr24",
-        "id_label": "Radar ID (number in feed-stats URL)",
+        "id_label": "Radar number (feed_legacy_id, e.g. 41301)",
         "id_files": [],
         "links": {
             "Map": "https://www.flightradar24.com/{lat},{lon}/9",
             "Feed stats": "https://www.flightradar24.com/account/feed-stats/?id={id}",
+            "Data sharing": "https://www.flightradar24.com/account/data-sharing",
             "fr24feed (local)": "http://{host}:8754/",
         },
     },
@@ -102,6 +103,7 @@ CATALOG = {
         "links": {
             "Map": "https://www.airnavradar.com/",
             "Station page": "https://www.airnavradar.com/stations/{id}",
+            "Stations map": "https://www.airnavradar.com/coverage-map/stations",
         },
     },
     "adsbfi": {
@@ -153,12 +155,26 @@ CATALOG = {
         "color": "#338ced",
         "services": ["opensky-feeder"],
         "containers": ["opensky"],
-        "connections": ["collector.opensky-network.org:10004"],
+        "connections": ["*:10004"],
         "id_label": "Serial",
         "id_files": [],
         "links": {
             "Map": "https://map.opensky-network.org/",
             "My receivers": "https://opensky-network.org/my-opensky",
+        },
+    },
+    "planespotters": {
+        "name": "Planespotters.net",
+        "color": "#00a888",
+        "services": ["planespotters-feed", "planespotters-mlat"],
+        "containers": [],
+        "connections": [],
+        "id_patterns": [r"planespotters\.net/feed/status/([0-9a-fA-F-]{8,})"],
+        "id_label": "Feed UUID",
+        "id_files": ["/usr/local/share/planespotters/planespotters-uuid"],
+        "links": {
+            "Map": "https://radar.planespotters.net/",
+            "Feed status": "https://www.planespotters.net/feed/status/{id}",
         },
     },
     "planewatch": {
@@ -196,11 +212,13 @@ CATALOG = {
 
 # Local pages on the Pi itself (shown in the header as quick links).
 LOCAL_LINKS = [
-    {"label": "Pi home", "url": "http://{host}/"},
-    {"label": "RPi-Monitor", "url": "http://{host}:8888/"},
-    {"label": "tar1090", "url": "http://{host}/tar1090/"},
-    {"label": "SkyAware", "url": "http://{host}/skyaware/"},
-    {"label": "graphs1090", "url": "http://{host}/graphs1090/"},
+    # Each is checked from the Pi; ones that don't answer are hidden.
+    {"label": "RPi-Monitor", "url": "http://{host}/", "probe": "http://127.0.0.1/dynamic.json"},
+    {"label": "RPi-Monitor", "url": "http://{host}:8888/", "probe": "http://127.0.0.1:8888/dynamic.json"},
+    {"label": "SkyAware", "url": "http://{host}:8080/", "probe": "http://127.0.0.1:8080/"},
+    {"label": "tar1090", "url": "http://{host}/tar1090/", "probe": "http://127.0.0.1/tar1090/"},
+    {"label": "graphs1090", "url": "http://{host}/graphs1090/", "probe": "http://127.0.0.1/graphs1090/"},
+    {"label": "FR24 local", "url": "http://{host}:8754/", "probe": "http://127.0.0.1:8754/"},
 ]
 
 
