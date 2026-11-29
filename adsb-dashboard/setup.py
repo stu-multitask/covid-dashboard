@@ -40,12 +40,18 @@ if not sys.stdout.isatty():
 def installed_units():
     if not shutil.which("systemctl"):
         return set()
-    try:
-        out = subprocess.run(["systemctl", "list-unit-files", "--no-legend", "--type=service"],
-                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                             universal_newlines=True, timeout=10).stdout
-    except Exception:
-        return set()
+    out = ""
+    for _ in range(2):  # the first call can be slow on a busy Pi
+        try:
+            out = subprocess.run(["systemctl", "list-unit-files", "--no-legend", "--type=service"],
+                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                 universal_newlines=True, timeout=30).stdout
+        except Exception:
+            out = ""
+        if out.strip():
+            break
+    if not out.strip():
+        print("Warning: couldn't list systemd units - feeds may show as not found.", file=sys.stderr)
     return set(line.split()[0].replace(".service", "") for line in out.splitlines() if line.strip())
 
 

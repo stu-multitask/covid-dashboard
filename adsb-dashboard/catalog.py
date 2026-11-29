@@ -33,7 +33,7 @@ CATALOG = {
         "color": "#f2a600",
         "services": ["adsbexchange-feed", "adsbexchange-mlat"],
         "containers": ["adsbx"],
-        "connections": ["feed1.adsbexchange.com:30004", "feed.adsbexchange.com:31090"],
+        "connections": ["feed1.adsbexchange.com:30004", "feed.adsbexchange.com:64590"],
         "id_label": "Feed UUID",
         "id_files": ["/usr/local/share/adsbexchange/adsbx-uuid", "/boot/adsbx-uuid"],
         "links": {
@@ -47,7 +47,7 @@ CATALOG = {
         "color": "#257de0",
         "services": ["airplanes-feed", "airplanes-mlat", "airplaneslive-feed", "airplaneslive-mlat"],
         "containers": [],
-        "connections": ["feed.airplanes.live:30004", "feed.airplanes.live:31090"],
+        "connections": ["feed.airplanes.live:64004", "feed.airplanes.live:31090"],
         "id_label": "Feed UUID",
         "id_files": ["/usr/local/share/airplanes/airplanes-uuid"],
         "links": {
@@ -166,9 +166,9 @@ CATALOG = {
     "planespotters": {
         "name": "Planespotters.net",
         "color": "#00a888",
-        "services": ["planespotters-feed", "planespotters-mlat"],
+        "services": ["planespotters-feed", "planespotters-mlat-client"],
         "containers": [],
-        "connections": [],
+        "connections": ["mlat.planespotters.net:31090"],
         "id_patterns": [r"planespotters\.net/feed/status/([0-9a-fA-F-]{8,})"],
         "id_label": "Feed UUID",
         "id_files": ["/usr/local/share/planespotters/planespotters-uuid"],
@@ -212,13 +212,15 @@ CATALOG = {
 
 # Local pages on the Pi itself (shown in the header as quick links).
 LOCAL_LINKS = [
-    # Each is checked from the Pi; ones that don't answer are hidden.
-    {"label": "RPi-Monitor", "url": "http://{host}/", "probe": "http://127.0.0.1/dynamic.json"},
-    {"label": "RPi-Monitor", "url": "http://{host}:8888/", "probe": "http://127.0.0.1:8888/dynamic.json"},
-    {"label": "SkyAware", "url": "http://{host}:8080/", "probe": "http://127.0.0.1:8080/"},
-    {"label": "tar1090", "url": "http://{host}/tar1090/", "probe": "http://127.0.0.1/tar1090/"},
-    {"label": "graphs1090", "url": "http://{host}/graphs1090/", "probe": "http://127.0.0.1/graphs1090/"},
-    {"label": "FR24 local", "url": "http://{host}:8754/", "probe": "http://127.0.0.1:8754/"},
+    # Each is checked from the Pi; ones that don't answer are hidden. "expect" is
+    # text the page must contain - some web servers (e.g. RPi-Monitor on port 80)
+    # answer 200 for any path, so a bare 200 isn't proof the page exists.
+    {"label": "RPi-Monitor", "url": "http://{host}/", "probe": "http://127.0.0.1/dynamic.json", "expect": "{"},
+    {"label": "RPi-Monitor", "url": "http://{host}:8888/", "probe": "http://127.0.0.1:8888/dynamic.json", "expect": "{"},
+    {"label": "SkyAware", "url": "http://{host}:8080/", "probe": "http://127.0.0.1:8080/", "expect": "SkyAware"},
+    {"label": "tar1090", "url": "http://{host}/tar1090/", "probe": "http://127.0.0.1/tar1090/", "expect": "tar1090"},
+    {"label": "graphs1090", "url": "http://{host}/graphs1090/", "probe": "http://127.0.0.1/graphs1090/", "expect": "graphs1090"},
+    {"label": "FR24 local", "url": "http://{host}:8754/", "probe": "http://127.0.0.1:8754/", "expect": "FR24"},
 ]
 
 

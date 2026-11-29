@@ -78,15 +78,25 @@ def load_config():
         if isinstance(user.get("rpimonitor"), dict):
             user["rpimonitor"] = dict(DEFAULT_CONFIG["rpimonitor"], **user["rpimonitor"])
         cfg.update(user)
-    if not any(l.get("probe") for l in cfg.get("local_links", [])):
-        cfg["local_links"] = LOCAL_LINKS
+    # Built-in local links always come from catalog.py (so fixes there apply);
+    # any extra links added to config.json are kept after them.
+    builtin = set(l["url"] for l in LOCAL_LINKS)
+    cfg["local_links"] = LOCAL_LINKS + [l for l in cfg.get("local_links", [])
+                                        if isinstance(l, dict) and l.get("url") not in builtin]
     return cfg
 
 
 def save_config(cfg):
+    out = dict(cfg)
+    builtin = set(l["url"] for l in LOCAL_LINKS)
+    extra = [l for l in cfg.get("local_links", []) if l.get("url") not in builtin]
+    if extra:
+        out["local_links"] = extra
+    else:
+        out.pop("local_links", None)
     tmp = CONFIG_PATH + ".tmp"
     with open(tmp, "w") as f:
-        json.dump(cfg, f, indent=2)
+        json.dump(out, f, indent=2)
     os.replace(tmp, CONFIG_PATH)
 
 
@@ -270,8 +280,10 @@ def probe_local_links(links):
         if probe:
             try:
                 with urllib.request.urlopen(probe, timeout=2) as r:
-                    r.read(64)
+                    body = r.read(8192).decode("utf-8", "replace")
             except Exception:
+                continue
+            if l.get("expect") and l["expect"].lower() not in body.lower():
                 continue
         out.append({"label": l["label"], "url": l["url"]})
         labels.add(l["label"])
@@ -843,7 +855,11 @@ class State:
                     self.sys = self.system.snapshot()
                     self.feeds = check_feeds(self.cfg.get("feeds", []), self.resolver)
                     self.rpimon_snap = self.rpimon.snapshot()
-                    if time.time() - last_links > 600:
+                    # Re-probe every 10 min, or every minute while a page is missing
+                    # (e.g. RPi-Monitor was restarting when we last looked).
+                    wanted = set(l.get("label") for l in self.cfg.get("local_links", []))
+                    found = set(l["label"] for l in self.local_links)
+                    if time.time() - last_links > (600 if wanted <= found else 60):
                         self.local_links = probe_local_links(self.cfg.get("local_links", []))
                         last_links = time.time()
                     if time.time() - last_prune > 86400:
