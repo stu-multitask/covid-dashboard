@@ -81,7 +81,7 @@ CATALOG = {
         "containers": ["fr24"],
         "connections": [],
         "integration": "fr24",
-        "id_label": "Radar number (feed_legacy_id, e.g. 41301)",
+        "id_label": "Radar number (feed_legacy_id in fr24feed status)",
         "id_files": [],
         "links": {
             "Map": "https://www.flightradar24.com/{lat},{lon}/9",
