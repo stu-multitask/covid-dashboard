@@ -70,15 +70,36 @@ def detect_id(t):
     return ""
 
 
-def detect():
+def rpimonitor_confs(cfg):
+    """The avionics.conf (and any other non-stock RPi-Monitor templates) to scan."""
+    paths = list((cfg.get("rpimonitor") or {}).get("confs", []))
+    tdir = "/etc/rpimonitor/template"
+    if os.path.isdir(tdir):
+        for name in sorted(os.listdir(tdir)):
+            if "avionic" in name.lower() or "adsb" in name.lower() or "feeder" in name.lower():
+                paths.append(os.path.join(tdir, name))
+    seen = []
+    for p in paths:
+        if p not in seen and os.path.isfile(p):
+            seen.append(p)
+    return seen
+
+
+def detect(cfg):
     units = installed_units()
     containers = set(server.docker_containers().keys())
+    confs = rpimonitor_confs(cfg)
+    from_conf = server.scan_confs_for_ids(confs)
     found = {}
     for key, t in CATALOG.items():
         hit = [u for u in t.get("services", []) if u in units]
         hit += [c for c in t.get("containers", []) if c in containers]
-        found[key] = {"present": bool(hit), "via": hit, "id": detect_id(t)}
-    return found
+        c = from_conf.get(key, {})
+        if c:
+            hit.append("avionics.conf")
+        found[key] = {"present": bool(hit), "via": hit, "id": detect_id(t) or c.get("id", ""),
+                      "user": c.get("user", "")}
+    return found, confs
 
 
 def ask(prompt, default=""):
@@ -115,7 +136,11 @@ def print_list(cfg):
 def wizard(cfg, auto=False):
     print("\n%sADS-B Pi dashboard setup%s\n" % (B, X))
     print("Looking for feeder software on this Pi...")
-    found = detect()
+    found, confs = detect(cfg)
+    if confs:
+        print("Reading feed IDs from RPi-Monitor: %s" % ", ".join(confs))
+        rp = cfg.setdefault("rpimonitor", {"enabled": True, "url": "http://127.0.0.1:8888/", "confs": []})
+        rp["confs"] = sorted(set(rp.get("confs", [])) | set(confs))
     for key, t in CATALOG.items():
         d = found[key]
         tag = G + "found" + X + " (" + ", ".join(d["via"]) + ")" if d["present"] else D + "not found" + X
@@ -146,6 +171,8 @@ def wizard(cfg, auto=False):
             cfg["feeds"].append(f)
         if d["id"] and not f.get("id"):
             f["id"] = d["id"]
+        if d.get("user") and not f.get("user"):
+            f["user"] = d["user"]
         if not auto:
             f["id"] = ask(t.get("id_label", "Station ID") + " (used in map/stats links)", f.get("id", ""))
             if t.get("user_label"):
@@ -212,7 +239,8 @@ def main():
             find(cfg, a.add)["enabled"] = True
         else:
             f = new_feed_from_template(a.add)
-            f["id"] = detect_id(CATALOG[a.add])
+            f["id"] = detect_id(CATALOG[a.add]) or \
+                server.scan_confs_for_ids(rpimonitor_confs(cfg)).get(a.add, {}).get("id", "")
             cfg["feeds"].append(f)
         changed = True
     for key, val in ((a.enable, True), (a.disable, False)):

@@ -267,6 +267,38 @@
   }
   function fact(l, v) { return '<div class="fact"><div class="l">' + l + '</div><div class="v" title="' + esc(v) + '">' + esc(v) + "</div></div>"; }
 
+  // ------------------------------------------------------------------ RPi-Monitor
+  function fmtVal(v) {
+    if (v === null || v === undefined || v === "") return "–";
+    if (typeof v === "number") return Math.abs(v) >= 1000 ? fmtN(Math.round(v)) : String(Math.round(v * 100) / 100);
+    var n = Number(v);
+    if (String(v).trim() !== "" && !isNaN(n)) return fmtVal(n);
+    return String(v).replace(/<[^>]+>/g, "");
+  }
+  function renderRpiMonitor() {
+    var r = S.status.rpimonitor, el = $("rpimon");
+    if (!r) { el.hidden = true; return; }
+    var rpUrl = "http://" + HOST + ":8888/";
+    var head = '<div class="sys-h"><h2>RPi-Monitor' + (r.has_conf ? " · avionics" : "") + '</h2><span class="meta">' +
+      '<a href="' + rpUrl + '" target="_blank" rel="noopener">Status</a> · <a href="' + rpUrl + 'statistics.html" target="_blank" rel="noopener">Statistics</a></span></div>';
+    if (!r.ok) {
+      el.hidden = false;
+      el.innerHTML = head + '<p class="hint">' + esc(r.error) + "</p>";
+      return;
+    }
+    if (!r.groups.length) {
+      el.hidden = false;
+      el.innerHTML = head + '<p class="hint">RPi-Monitor is running, but no avionics values were found. Check that <code>rpimonitor.confs</code> in config.json points at your avionics.conf.</p>';
+      return;
+    }
+    el.hidden = false;
+    el.innerHTML = head + '<div class="rp-groups">' + r.groups.map(function (g) {
+      return '<div class="rp-group"><h3>' + esc(g.title) + "</h3>" + g.items.map(function (i) {
+        return '<div class="rp-row"><span>' + esc(i.label) + '</span><b title="' + esc(i.key) + '">' + esc(fmtVal(i.value)) + "</b></div>";
+      }).join("") + "</div>";
+    }).join("") + "</div>";
+  }
+
   // ------------------------------------------------------------------ header
   function renderHeader() {
     var st = S.status, s = st.system || {};
@@ -396,7 +428,7 @@
   function loadStatus() {
     return getJSON("api/status").then(function (st) {
       S.status = st; S.lastOk = Date.now();
-      renderHeader(); renderKpis(); renderFeeds(); renderSystem();
+      renderHeader(); renderKpis(); renderFeeds(); renderRpiMonitor(); renderSystem();
     }).catch(function () {
       if (S.status) renderHeader();
       else $("subtitle").innerHTML = '<span class="live stale"></span>Can’t reach the dashboard service';

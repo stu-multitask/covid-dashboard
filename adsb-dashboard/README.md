@@ -12,6 +12,9 @@ A modern, self-hosted dashboard for a Raspberry Pi ADS-B receiver. It shows:
 - **The Pi itself**: model, CPU temperature, CPU usage, memory, disk, load, uptime,
   under-voltage/throttling flags, OS and kernel.
 
+- **Your RPi-Monitor avionics values**: if RPi-Monitor is running with an `avionics.conf` template,
+  the values defined in it are shown in their own section. The section headings and labels come from that file.
+
 It is a single Python 3 program that uses only the standard library: no pip, no Node, no
 database server. It runs alongside your existing feeders and doesn't change them.
 
@@ -31,7 +34,23 @@ reads any station IDs/UUIDs it can find. It then asks which feeds to show and le
 correct each ID. Finally it installs a `systemd` service that starts on boot.
 
 Open **http://192.168.1.27:8099/**. The header has quick links back to the Pi's own pages (the Pi home page,
-tar1090, SkyAware and graphs1090).
+RPi-Monitor, tar1090, SkyAware and graphs1090).
+
+## Working with RPi-Monitor and avionics.conf
+
+The dashboard sits alongside RPi-Monitor (port 8888) and doesn't replace it.
+
+- It reads `http://127.0.0.1:8888/dynamic.json` and `static.json`, and shows only the values defined in
+  `/etc/rpimonitor/template/avionics.conf`. The groups and labels come from the `web.status…content…name/line` entries.
+- **The setup wizard scans `avionics.conf`** (and any template in `/etc/rpimonitor/template/` with
+  "avionics", "adsb" or "feeder" in its name) for feed URLs. It picks up your feed UUIDs, the FR24 radar number,
+  the FlightAware site ID and username, the AirNav station serial, and so on, so you don't have to type them again.
+- If your conf lives elsewhere, or you have more than one, list them in `config.json`:
+  ```json
+  "rpimonitor": { "enabled": true, "url": "http://127.0.0.1:8888/",
+                  "confs": ["/etc/rpimonitor/template/avionics.conf"] }
+  ```
+- The header has a link to RPi-Monitor, and the section links to its Status and Statistics pages.
 
 ## Adding, excluding or changing feeds later
 

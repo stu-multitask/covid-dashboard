@@ -17,6 +17,8 @@ integration   Optional extra local data source: "piaware", "fr24", "pfclient"
 id_label      What the identifier is called on that service
 id_files      Files the wizard reads to auto-detect the identifier
 id_ini        (file, key) pair the wizard reads to auto-detect the identifier
+id_patterns   Regexes run over RPi-Monitor's avionics.conf (and other configs)
+              to pick the identifier out of a map/stats URL
 links         Dict of link label -> URL template. Placeholders:
                 {id}   your station identifier
                 {user} your username on that service (if any)
@@ -26,6 +28,7 @@ links         Dict of link label -> URL template. Placeholders:
 
 CATALOG = {
     "adsbexchange": {
+        "id_patterns": [r"adsbexchange\.com/[^\s\"\']*[?&]feed=([0-9a-fA-F-]{8,})"],
         "name": "ADS-B Exchange",
         "color": "#f2a600",
         "services": ["adsbexchange-feed", "adsbexchange-mlat"],
@@ -39,6 +42,7 @@ CATALOG = {
         },
     },
     "airplaneslive": {
+        "id_patterns": [r"airplanes\.live/[^\s\"\']*[?&]feed=([0-9a-fA-F-]{8,})"],
         "name": "airplanes.live",
         "color": "#257de0",
         "services": ["airplanes-feed", "airplanes-mlat"],
@@ -52,6 +56,7 @@ CATALOG = {
         },
     },
     "flightaware": {
+        "id_patterns": [r"flightaware\.com/adsb/stats/(?:user/[^\s\"\'#]+#stats-|site/)(\d+)"],
         "name": "FlightAware (SkyAware)",
         "color": "#00b894",
         "services": ["piaware"],
@@ -60,6 +65,7 @@ CATALOG = {
         "integration": "piaware",
         "id_label": "Site ID",
         "user_label": "FlightAware username",
+        "user_patterns": [r"flightaware\.com/adsb/stats/user/([^\s\"'#/]+)"],
         "id_files": [],
         "links": {
             "Map": "https://flightaware.com/live/",
@@ -68,6 +74,7 @@ CATALOG = {
         },
     },
     "flightradar24": {
+        "id_patterns": [r"flightradar24\.com/account/feed-stats/?\?id=(\d+)"],
         "name": "Flightradar24",
         "color": "#f47230",
         "services": ["fr24feed"],
@@ -83,6 +90,7 @@ CATALOG = {
         },
     },
     "airnavradar": {
+        "id_patterns": [r"(?:airnavradar|radarbox)\.com/stations/([A-Za-z0-9]+)"],
         "name": "AirNav Radar",
         "color": "#6a4ce2",
         "services": ["rbfeeder"],
@@ -97,6 +105,7 @@ CATALOG = {
         },
     },
     "adsbfi": {
+        "id_patterns": [r"adsb\.fi/[^\s\"\']*[?&]feed=([0-9a-fA-F-]{8,})"],
         "name": "adsb.fi",
         "color": "#0aac23",
         "services": ["adsbfi-feed", "adsbfi-mlat"],
@@ -110,6 +119,7 @@ CATALOG = {
         },
     },
     "adsblol": {
+        "id_patterns": [r"adsb\.lol/[^\s\"\']*[?&]feed=([0-9a-fA-F-]{8,})"],
         "name": "adsb.lol",
         "color": "#ee7fac",
         "services": ["adsblol-feed", "adsblol-mlat"],
@@ -123,6 +133,7 @@ CATALOG = {
         },
     },
     "planefinder": {
+        "id_patterns": [r"planefinder\.net/coverage/receiver/(\d+)"],
         "name": "Plane Finder",
         "color": "#ec4647",
         "services": ["pfclient"],
@@ -161,6 +172,7 @@ CATALOG = {
         "links": {"Map": "https://plane.watch/desktop.html"},
     },
     "theairtraffic": {
+        "id_patterns": [r"theairtraffic\.com/[^\s\"\']*[?&]feed=([0-9a-fA-F-]{8,})"],
         "name": "TheAirTraffic",
         "color": "#d28e05",
         "services": ["theairtraffic-feed", "theairtraffic-mlat"],
@@ -185,6 +197,7 @@ CATALOG = {
 # Local pages on the Pi itself (shown in the header as quick links).
 LOCAL_LINKS = [
     {"label": "Pi home", "url": "http://{host}/"},
+    {"label": "RPi-Monitor", "url": "http://{host}:8888/"},
     {"label": "tar1090", "url": "http://{host}/tar1090/"},
     {"label": "SkyAware", "url": "http://{host}/skyaware/"},
     {"label": "graphs1090", "url": "http://{host}/graphs1090/"},

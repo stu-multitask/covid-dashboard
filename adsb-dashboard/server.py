@@ -56,6 +56,13 @@ DEFAULT_CONFIG = {
         "http://127.0.0.1:8080/data/aircraft.json",
     ],
     "local_links": LOCAL_LINKS,
+    # RPi-Monitor (https://github.com/XavierBerger/RPi-Monitor). Values defined in the
+    # listed .conf files (e.g. your avionics.conf) are shown in their own section.
+    "rpimonitor": {
+        "enabled": True,
+        "url": "http://127.0.0.1:8888/",
+        "confs": ["/etc/rpimonitor/template/avionics.conf"],
+    },
     "feeds": [],
 }
 
@@ -544,6 +551,124 @@ class Traffic:
         }
 
 
+
+# --------------------------------------------------------------------------- #
+# RPi-Monitor (avionics.conf)
+# --------------------------------------------------------------------------- #
+import re  # noqa: E402
+
+_HTML = re.compile(r"<[^>]+>")
+
+
+def _clean_label(text):
+    t = _HTML.sub("", text or "").replace("&nbsp;", " ")
+    return re.sub(r"\s+", " ", t).strip(" :=-|,")
+
+
+def parse_rpimonitor_conf(text):
+    """Pull the value names and the status-page layout out of an RPi-Monitor
+    template. Returns [{title, items: [{key, label}]}]."""
+    names, titles, lines = [], {}, {}
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, _, v = line.partition("=")
+        k = k.strip()
+        m = re.match(r"(?:dynamic|static)\.\d+\.name$", k)
+        if m:
+            names += [n.strip() for n in v.split(",") if n.strip()]
+            continue
+        m = re.match(r"web\.status\.(\d+)\.content\.(\d+)\.(name|title)$", k)
+        if m:
+            titles[(int(m.group(1)), int(m.group(2)))] = _clean_label(v)
+            continue
+        m = re.match(r"web\.status\.(\d+)\.content\.(\d+)\.line\.(\d+)$", k)
+        if m:
+            lines.setdefault((int(m.group(1)), int(m.group(2))), []).append((int(m.group(3)), v))
+    groups, used = [], set()
+    for blk in sorted(set(titles) | set(lines)):
+        items = []
+        for _, expr in sorted(lines.get(blk, [])):
+            # A label is the string literal just before data.<key>, e.g.
+            #   "Aircraft tracked: <b>"+data.fr24_ac+"</b>"
+            for m in re.finditer(r"data\.(\w+)", expr):
+                key = m.group(1)
+                if key in used:
+                    continue
+                before = expr[:m.start()]
+                lits = re.findall(r"(['\"])(.*?)\1", before)
+                label = _clean_label(lits[-1][1]) if lits else ""
+                items.append({"key": key, "label": label or key.replace("_", " ").capitalize()})
+                used.add(key)
+        if items:
+            groups.append({"title": titles.get(blk) or "RPi-Monitor", "items": items})
+    rest = [n for n in names if n not in used]
+    if rest:
+        groups.append({"title": "Other values" if groups else "Avionics",
+                       "items": [{"key": n, "label": n.replace("_", " ").capitalize()} for n in rest]})
+    return groups
+
+
+class RPiMonitor:
+    def __init__(self, cfg):
+        self.cfg = cfg.get("rpimonitor") or {}
+        self._layout = (None, [])
+
+    def layout(self):
+        sig, parts = [], []
+        for path in self.cfg.get("confs", []):
+            try:
+                sig.append((path, os.path.getmtime(path)))
+            except OSError:
+                continue
+        if sig != self._layout[0]:
+            groups = []
+            for path, _ in sig:
+                groups += parse_rpimonitor_conf(read_text(path, "") or "")
+            self._layout = (sig, groups)
+        return self._layout[1]
+
+    def snapshot(self):
+        if not self.cfg.get("enabled", True):
+            return None
+        base = self.cfg.get("url", "http://127.0.0.1:8888/").rstrip("/") + "/"
+        data = {}
+        try:
+            data.update(fetch_json(base + "static.json", timeout=3))
+        except Exception:
+            pass
+        try:
+            data.update(fetch_json(base + "dynamic.json", timeout=3))
+        except Exception as e:
+            return {"ok": False, "error": "RPi-Monitor not reachable at %s (%s)" % (base, e), "groups": []}
+        groups = []
+        for g in self.layout():
+            items = [{"label": i["label"], "key": i["key"], "value": data.get(i["key"])}
+                     for i in g["items"] if i["key"] in data]
+            if items:
+                groups.append({"title": g["title"], "items": items})
+        return {"ok": True, "groups": groups, "has_conf": bool(self._layout[1]),
+                "confs": [p for p in self.cfg.get("confs", []) if os.path.exists(p)]}
+
+
+def scan_confs_for_ids(paths):
+    """Find feed IDs/usernames inside RPi-Monitor confs (used by setup.py)."""
+    text = "\n".join(read_text(p, "") or "" for p in paths)
+    found = {}
+    for key, t in CATALOG.items():
+        for pat in t.get("id_patterns", []):
+            m = re.search(pat, text)
+            if m:
+                found.setdefault(key, {})["id"] = m.group(1)
+                break
+        for pat in t.get("user_patterns", []):
+            m = re.search(pat, text)
+            if m:
+                found.setdefault(key, {})["user"] = m.group(1)
+                break
+    return found
+
 # --------------------------------------------------------------------------- #
 # State & background loop
 # --------------------------------------------------------------------------- #
@@ -556,8 +681,10 @@ class State:
         self.traffic = Traffic(cfg, self.history)
         self.system = System()
         self.resolver = Resolver()
+        self.rpimon = RPiMonitor(cfg)
         self.feeds = []
         self.sys = {}
+        self.rpimon_snap = None
 
     def loop(self):
         last_prune = 0
@@ -566,10 +693,12 @@ class State:
             try:
                 if self.demo:
                     self.feeds, self.sys, self.traffic.snapshot = _demo_snapshot(self.cfg)
+                    self.rpimon_snap = _demo_rpimonitor()
                 else:
                     self.traffic.poll()
                     self.sys = self.system.snapshot()
                     self.feeds = check_feeds(self.cfg.get("feeds", []), self.resolver)
+                    self.rpimon_snap = self.rpimon.snapshot()
                     if time.time() - last_prune > 86400:
                         self.history.prune(self.cfg.get("history_days", 90))
                         last_prune = time.time()
@@ -588,6 +717,7 @@ class State:
             "this_hour": today["hours"][-1],
             "today": today["days"][-1],
             "feeds": self.feeds,
+            "rpimonitor": self.rpimon_snap,
         }
 
 
@@ -667,6 +797,32 @@ def _demo_snapshot(cfg):
                "messages_per_s": round(780 + rnd.random() * 90, 1), "range_km": 287.4,
                "lat": 51.47, "lon": -0.45, "updated": time.time()}
     return feeds, sysinfo, traffic
+
+
+DEMO_AVIONICS_CONF = """
+dynamic.1.name=fr24_status,fr24_ac
+dynamic.2.name=piaware_status,fa_mlat
+dynamic.3.name=adsbx_status,airplanes_status,rbfeeder_status
+dynamic.4.name=ac_total,ac_pos,msgs
+web.status.1.content.1.name=Receiver
+web.status.1.content.1.line.1="Aircraft: <b>"+data.ac_total+"</b> - with position: <b>"+data.ac_pos+"</b>"
+web.status.1.content.1.line.2="Messages: <b>"+data.msgs+"</b>"
+web.status.1.content.2.name=Feeders
+web.status.1.content.2.line.1="FR24: "+data.fr24_status+" Aircraft tracked: "+data.fr24_ac
+web.status.1.content.2.line.2="PiAware: "+data.piaware_status+" MLAT: "+data.fa_mlat
+web.status.1.content.2.line.3="ADSBx: "+data.adsbx_status+" airplanes.live: "+data.airplanes_status+" AirNav: "+data.rbfeeder_status
+"""
+
+
+def _demo_rpimonitor():
+    vals = {"fr24_status": "connected", "fr24_ac": random.randint(55, 70), "piaware_status": "running",
+            "fa_mlat": "synchronized", "adsbx_status": "active", "airplanes_status": "active",
+            "rbfeeder_status": "active", "ac_total": random.randint(58, 66), "ac_pos": random.randint(44, 50),
+            "msgs": 1834567}
+    groups = [{"title": g["title"], "items": [dict(i, value=vals.get(i["key"])) for i in g["items"]]}
+              for g in parse_rpimonitor_conf(DEMO_AVIONICS_CONF)]
+    return {"ok": True, "groups": groups, "has_conf": True,
+            "confs": ["/etc/rpimonitor/template/avionics.conf"]}
 
 
 def demo_config():
