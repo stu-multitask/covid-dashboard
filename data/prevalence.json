@@ -18281,6 +18281,16 @@
   },
   {
     "date": "2026-11-22",
+    "source": "BuDS",
+    "prevalence_proportion": 0.007042253521126761,
+    "prevalence_ratio": 142,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "prevalence",
+    "raw_value": "https://buds.org.uk/covid-19-risk-assessment-week-ending-22-november-2026/"
+  },
+  {
+    "date": "2026-11-22",
     "source": "UKHSA",
     "prevalence_proportion": null,
     "prevalence_ratio": null,
@@ -18341,6 +18351,16 @@
   },
   {
     "date": "2026-11-27",
+    "source": "disease.sh",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "cases",
+    "raw_value": "24910387"
+  },
+  {
+    "date": "2026-11-30",
     "source": "disease.sh",
     "prevalence_proportion": null,
     "prevalence_ratio": null,
