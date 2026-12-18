@@ -3286,7 +3286,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_cases_surveyILIRateByWeek",
-    "raw_value": "42.44"
+    "raw_value": "3.86"
   },
   {
     "date": "2025-11-17",
@@ -3297,7 +3297,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.18"
+    "raw_value": "0.08"
   },
   {
     "date": "2025-11-17",
@@ -3319,7 +3319,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "7.58"
+    "raw_value": "16.76"
   },
   {
     "date": "2025-11-18",
@@ -3671,7 +3671,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.27"
+    "raw_value": "0.21"
   },
   {
     "date": "2025-11-24",
@@ -3682,7 +3682,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "8.21"
+    "raw_value": "4.15"
   },
   {
     "date": "2025-11-24",
@@ -3693,7 +3693,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "10.61"
+    "raw_value": "8.03"
   },
   {
     "date": "2025-11-25",
@@ -4056,7 +4056,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "31.11"
+    "raw_value": "5.89"
   },
   {
     "date": "2025-12-01",
@@ -4067,7 +4067,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "16.95"
+    "raw_value": "15.94"
   },
   {
     "date": "2025-12-02",
@@ -4408,7 +4408,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.16"
+    "raw_value": "0.2"
   },
   {
     "date": "2025-12-08",
@@ -4419,7 +4419,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "24.31"
+    "raw_value": "4.99"
   },
   {
     "date": "2025-12-08",
@@ -4430,7 +4430,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "15.26"
+    "raw_value": "19.97"
   },
   {
     "date": "2025-12-09",
@@ -4782,7 +4782,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.56"
+    "raw_value": "0.88"
   },
   {
     "date": "2025-12-15",
@@ -4793,7 +4793,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "3.4"
+    "raw_value": "7.08"
   },
   {
     "date": "2025-12-15",
@@ -4804,7 +4804,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "22.8"
+    "raw_value": "12.19"
   },
   {
     "date": "2025-12-16",
@@ -5145,7 +5145,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.49"
+    "raw_value": "0.32"
   },
   {
     "date": "2025-12-22",
@@ -5156,7 +5156,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "1.77"
+    "raw_value": "13.03"
   },
   {
     "date": "2025-12-22",
@@ -5167,7 +5167,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "18.1"
+    "raw_value": "12.17"
   },
   {
     "date": "2025-12-23",
@@ -5508,7 +5508,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.24"
+    "raw_value": "0.35"
   },
   {
     "date": "2025-12-29",
@@ -5519,7 +5519,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "2.01"
+    "raw_value": "7.02"
   },
   {
     "date": "2025-12-29",
@@ -5530,7 +5530,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "14.5"
+    "raw_value": "14.21"
   },
   {
     "date": "2025-12-30",
@@ -5871,7 +5871,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.13"
+    "raw_value": "0.27"
   },
   {
     "date": "2026-01-05",
@@ -5882,7 +5882,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "6.26"
+    "raw_value": "55.08"
   },
   {
     "date": "2026-01-05",
@@ -5893,7 +5893,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "12.44"
+    "raw_value": "18.15"
   },
   {
     "date": "2026-01-06",
@@ -6223,7 +6223,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_cases_surveyILIRateByWeek",
-    "raw_value": "43.64"
+    "raw_value": "9.46"
   },
   {
     "date": "2026-01-12",
@@ -6234,7 +6234,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.19"
+    "raw_value": "0.26"
   },
   {
     "date": "2026-01-12",
@@ -6245,7 +6245,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "18.33"
+    "raw_value": "4.0"
   },
   {
     "date": "2026-01-12",
@@ -6256,7 +6256,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "15.59"
+    "raw_value": "8.02"
   },
   {
     "date": "2026-01-13",
@@ -6608,7 +6608,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.18"
+    "raw_value": "0.16"
   },
   {
     "date": "2026-01-19",
@@ -6619,7 +6619,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "5.91"
+    "raw_value": "28.08"
   },
   {
     "date": "2026-01-19",
@@ -6630,7 +6630,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "7.32"
+    "raw_value": "9.16"
   },
   {
     "date": "2026-01-20",
@@ -6982,7 +6982,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.77"
+    "raw_value": "5.83"
   },
   {
     "date": "2026-01-26",
@@ -6993,7 +6993,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "6.87"
+    "raw_value": "6.13"
   },
   {
     "date": "2026-01-27",
@@ -7334,7 +7334,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.02"
+    "raw_value": "0.03"
   },
   {
     "date": "2026-02-02",
@@ -7345,7 +7345,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "1.82"
+    "raw_value": "12.55"
   },
   {
     "date": "2026-02-02",
@@ -7356,7 +7356,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "7.49"
+    "raw_value": "6.65"
   },
   {
     "date": "2026-02-03",
@@ -7697,7 +7697,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.11"
+    "raw_value": "0.05"
   },
   {
     "date": "2026-02-09",
@@ -7708,7 +7708,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "7.79"
+    "raw_value": "0.66"
   },
   {
     "date": "2026-02-09",
@@ -7719,7 +7719,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "3.11"
+    "raw_value": "4.26"
   },
   {
     "date": "2026-02-10",
@@ -8060,7 +8060,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.08"
+    "raw_value": "0.0"
   },
   {
     "date": "2026-02-16",
@@ -8071,7 +8071,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "1.64"
+    "raw_value": "7.34"
   },
   {
     "date": "2026-02-16",
@@ -8434,7 +8434,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.0"
+    "raw_value": "0.08"
   },
   {
     "date": "2026-02-23",
@@ -8445,7 +8445,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "1.12"
+    "raw_value": "0.65"
   },
   {
     "date": "2026-02-23",
@@ -8456,7 +8456,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "3.79"
+    "raw_value": "2.13"
   },
   {
     "date": "2026-02-24",
@@ -8808,7 +8808,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.13"
+    "raw_value": "0.02"
   },
   {
     "date": "2026-03-02",
@@ -8819,7 +8819,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.31"
+    "raw_value": "1.76"
   },
   {
     "date": "2026-03-02",
@@ -8830,7 +8830,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "1.11"
+    "raw_value": "2.64"
   },
   {
     "date": "2026-03-03",
@@ -9182,7 +9182,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.39"
+    "raw_value": "1.75"
   },
   {
     "date": "2026-03-09",
@@ -9193,7 +9193,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "1.3"
+    "raw_value": "1.39"
   },
   {
     "date": "2026-03-10",
@@ -9523,7 +9523,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.24"
+    "raw_value": "2.25"
   },
   {
     "date": "2026-03-16",
@@ -9534,7 +9534,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_cases_surveyILIRateByWeek",
-    "raw_value": "28.65"
+    "raw_value": "4.32"
   },
   {
     "date": "2026-03-16",
@@ -9556,7 +9556,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "3.27"
+    "raw_value": "0.91"
   },
   {
     "date": "2026-03-16",
@@ -9567,7 +9567,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "1.26"
+    "raw_value": "1.59"
   },
   {
     "date": "2026-03-17",
@@ -9611,7 +9611,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.35"
+    "raw_value": "2.36"
   },
   {
     "date": "2026-03-18",
@@ -9655,7 +9655,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "2.35"
+    "raw_value": "2.36"
   },
   {
     "date": "2026-03-19",
@@ -9908,7 +9908,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_cases_surveyILIRateByWeek",
-    "raw_value": "31.88"
+    "raw_value": "5.84"
   },
   {
     "date": "2026-03-23",
@@ -9930,7 +9930,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.2"
+    "raw_value": "0.14"
   },
   {
     "date": "2026-03-23",
@@ -10315,7 +10315,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "0.73"
+    "raw_value": "0.87"
   },
   {
     "date": "2026-03-31",
@@ -10370,7 +10370,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "60.0"
+    "raw_value": "61.0"
   },
   {
     "date": "2026-04-01",
@@ -10656,7 +10656,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.0"
+    "raw_value": "0.01"
   },
   {
     "date": "2026-04-06",
@@ -10667,7 +10667,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.06"
+    "raw_value": "0.42"
   },
   {
     "date": "2026-04-06",
@@ -10678,7 +10678,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "0.48"
+    "raw_value": "1.64"
   },
   {
     "date": "2026-04-07",
@@ -11019,7 +11019,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.0"
+    "raw_value": "0.02"
   },
   {
     "date": "2026-04-13",
@@ -11030,7 +11030,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.2"
+    "raw_value": "0.62"
   },
   {
     "date": "2026-04-13",
@@ -11041,7 +11041,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "0.91"
+    "raw_value": "0.49"
   },
   {
     "date": "2026-04-14",
@@ -11393,7 +11393,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.43"
+    "raw_value": "0.0"
   },
   {
     "date": "2026-04-20",
@@ -11745,7 +11745,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.0"
+    "raw_value": "0.01"
   },
   {
     "date": "2026-04-27",
@@ -11756,7 +11756,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.36"
+    "raw_value": "0.43"
   },
   {
     "date": "2026-04-27",
@@ -11767,7 +11767,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "1.71"
+    "raw_value": "0.56"
   },
   {
     "date": "2026-04-28",
@@ -12119,7 +12119,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "2.42"
+    "raw_value": "0.46"
   },
   {
     "date": "2026-05-05",
@@ -12471,7 +12471,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.42"
+    "raw_value": "0.36"
   },
   {
     "date": "2026-05-11",
@@ -12482,7 +12482,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "0.97"
+    "raw_value": "2.2"
   },
   {
     "date": "2026-05-12",
@@ -12823,7 +12823,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.0"
+    "raw_value": "0.07"
   },
   {
     "date": "2026-05-18",
@@ -12845,7 +12845,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "0.97"
+    "raw_value": "0.62"
   },
   {
     "date": "2026-05-19",
@@ -13197,7 +13197,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.34"
+    "raw_value": "1.45"
   },
   {
     "date": "2026-05-25",
@@ -13208,7 +13208,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "0.84"
+    "raw_value": "1.08"
   },
   {
     "date": "2026-05-26",
@@ -13549,7 +13549,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.01"
+    "raw_value": "0.03"
   },
   {
     "date": "2026-06-01",
@@ -13571,7 +13571,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "0.0"
+    "raw_value": "0.19"
   },
   {
     "date": "2026-06-02",
@@ -13912,7 +13912,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.14"
+    "raw_value": "0.0"
   },
   {
     "date": "2026-06-08",
@@ -14286,7 +14286,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "0.32"
+    "raw_value": "0.75"
   },
   {
     "date": "2026-06-16",
@@ -14649,7 +14649,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "1.2"
+    "raw_value": "0.35"
   },
   {
     "date": "2026-06-23",
@@ -14990,7 +14990,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.01"
+    "raw_value": "0.0"
   },
   {
     "date": "2026-06-29",
@@ -15001,7 +15001,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.0"
+    "raw_value": "0.67"
   },
   {
     "date": "2026-06-29",
@@ -15012,7 +15012,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "0.0"
+    "raw_value": "0.19"
   },
   {
     "date": "2026-06-30",
@@ -15342,17 +15342,6 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.01"
-  },
-  {
-    "date": "2026-07-06",
-    "source": "UKHSA",
-    "topic": "Influenza",
-    "prevalence_proportion": null,
-    "prevalence_ratio": null,
-    "lower_ci": null,
-    "upper_ci": null,
-    "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
     "raw_value": "0.0"
   },
   {
@@ -15363,8 +15352,19 @@
     "prevalence_ratio": null,
     "lower_ci": null,
     "upper_ci": null,
+    "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
+    "raw_value": "0.66"
+  },
+  {
+    "date": "2026-07-06",
+    "source": "UKHSA",
+    "topic": "Influenza",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "0.59"
+    "raw_value": "0.96"
   },
   {
     "date": "2026-07-07",
@@ -15727,7 +15727,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "2.33"
+    "raw_value": "0.0"
   },
   {
     "date": "2026-07-14",
@@ -16068,7 +16068,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.05"
+    "raw_value": "0.0"
   },
   {
     "date": "2026-07-20",
@@ -16090,7 +16090,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "0.0"
+    "raw_value": "1.4"
   },
   {
     "date": "2026-07-21",
@@ -16442,7 +16442,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.34"
+    "raw_value": "0.44"
   },
   {
     "date": "2026-07-27",
@@ -16453,7 +16453,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "2.78"
+    "raw_value": "0.0"
   },
   {
     "date": "2026-07-28",
@@ -16794,7 +16794,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.0"
+    "raw_value": "0.01"
   },
   {
     "date": "2026-08-03",
@@ -16805,7 +16805,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.39"
+    "raw_value": "0.65"
   },
   {
     "date": "2026-08-03",
@@ -16816,7 +16816,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "1.08"
+    "raw_value": "1.12"
   },
   {
     "date": "2026-08-04",
@@ -17168,7 +17168,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.73"
+    "raw_value": "0.51"
   },
   {
     "date": "2026-08-10",
@@ -17179,7 +17179,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "1.0"
+    "raw_value": "1.08"
   },
   {
     "date": "2026-08-11",
@@ -17520,7 +17520,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.01"
+    "raw_value": "0.0"
   },
   {
     "date": "2026-08-17",
@@ -17542,7 +17542,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "2.22"
+    "raw_value": "2.34"
   },
   {
     "date": "2026-08-18",
@@ -17883,7 +17883,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.0"
+    "raw_value": "0.01"
   },
   {
     "date": "2026-08-24",
@@ -17905,7 +17905,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "2.73"
+    "raw_value": "1.29"
   },
   {
     "date": "2026-08-25",
@@ -18257,7 +18257,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.09"
+    "raw_value": "0.46"
   },
   {
     "date": "2026-08-31",
@@ -18268,7 +18268,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "4.42"
+    "raw_value": "5.13"
   },
   {
     "date": "2026-09-01",
@@ -18609,7 +18609,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.0"
+    "raw_value": "0.26"
   },
   {
     "date": "2026-09-07",
@@ -18620,7 +18620,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.18"
+    "raw_value": "1.05"
   },
   {
     "date": "2026-09-07",
@@ -18631,7 +18631,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "3.28"
+    "raw_value": "5.13"
   },
   {
     "date": "2026-09-08",
@@ -18818,7 +18818,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "5.63"
+    "raw_value": "5.62"
   },
   {
     "date": "2026-09-12",
@@ -18983,7 +18983,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "4.82"
+    "raw_value": "1.37"
   },
   {
     "date": "2026-09-14",
@@ -18994,7 +18994,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "3.45"
+    "raw_value": "2.85"
   },
   {
     "date": "2026-09-15",
@@ -19225,7 +19225,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.33"
+    "raw_value": "7.34"
   },
   {
     "date": "2026-09-20",
@@ -19324,7 +19324,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.51"
+    "raw_value": "7.52"
   },
   {
     "date": "2026-09-21",
@@ -19335,7 +19335,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.09"
+    "raw_value": "0.16"
   },
   {
     "date": "2026-09-21",
@@ -19346,7 +19346,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "1.2"
+    "raw_value": "2.76"
   },
   {
     "date": "2026-09-21",
@@ -19357,7 +19357,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "3.04"
+    "raw_value": "4.84"
   },
   {
     "date": "2026-09-22",
@@ -19401,7 +19401,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.69"
+    "raw_value": "7.7"
   },
   {
     "date": "2026-09-23",
@@ -19445,7 +19445,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.05"
+    "raw_value": "8.06"
   },
   {
     "date": "2026-09-24",
@@ -19489,7 +19489,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.2"
+    "raw_value": "8.21"
   },
   {
     "date": "2026-09-25",
@@ -19709,7 +19709,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "9.39"
+    "raw_value": "5.52"
   },
   {
     "date": "2026-09-28",
@@ -19720,7 +19720,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "3.96"
+    "raw_value": "3.15"
   },
   {
     "date": "2026-09-29",
@@ -19907,7 +19907,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.42"
+    "raw_value": "9.43"
   },
   {
     "date": "2026-10-03",
@@ -20050,7 +20050,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.4"
+    "raw_value": "9.41"
   },
   {
     "date": "2026-10-05",
@@ -20061,7 +20061,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.07"
+    "raw_value": "0.15"
   },
   {
     "date": "2026-10-05",
@@ -20072,7 +20072,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "2.14"
+    "raw_value": "2.07"
   },
   {
     "date": "2026-10-05",
@@ -20083,7 +20083,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "4.78"
+    "raw_value": "7.69"
   },
   {
     "date": "2026-10-06",
@@ -20127,7 +20127,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.29"
+    "raw_value": "9.3"
   },
   {
     "date": "2026-10-07",
@@ -20171,7 +20171,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.18"
+    "raw_value": "9.2"
   },
   {
     "date": "2026-10-08",
@@ -20215,7 +20215,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.2"
+    "raw_value": "9.21"
   },
   {
     "date": "2026-10-09",
@@ -20270,7 +20270,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.27"
+    "raw_value": "9.28"
   },
   {
     "date": "2026-10-10",
@@ -20314,7 +20314,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.32"
+    "raw_value": "9.33"
   },
   {
     "date": "2026-10-11",
@@ -20369,7 +20369,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.22"
+    "raw_value": "9.24"
   },
   {
     "date": "2026-10-12",
@@ -20413,7 +20413,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.38"
+    "raw_value": "9.39"
   },
   {
     "date": "2026-10-12",
@@ -20424,7 +20424,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.08"
+    "raw_value": "0.1"
   },
   {
     "date": "2026-10-12",
@@ -20435,7 +20435,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "2.49"
+    "raw_value": "3.3"
   },
   {
     "date": "2026-10-12",
@@ -20446,7 +20446,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "8.75"
+    "raw_value": "4.33"
   },
   {
     "date": "2026-10-13",
@@ -20490,7 +20490,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.38"
+    "raw_value": "9.4"
   },
   {
     "date": "2026-10-14",
@@ -20534,7 +20534,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.42"
+    "raw_value": "9.43"
   },
   {
     "date": "2026-10-14",
@@ -20589,7 +20589,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.35"
+    "raw_value": "9.36"
   },
   {
     "date": "2026-10-16",
@@ -20644,7 +20644,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.31"
+    "raw_value": "9.32"
   },
   {
     "date": "2026-10-16",
@@ -20699,7 +20699,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.27"
+    "raw_value": "9.28"
   },
   {
     "date": "2026-10-18",
@@ -20754,7 +20754,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.29"
+    "raw_value": "9.3"
   },
   {
     "date": "2026-10-19",
@@ -20798,7 +20798,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "9.17"
+    "raw_value": "9.18"
   },
   {
     "date": "2026-10-19",
@@ -20820,7 +20820,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "0.62"
+    "raw_value": "4.08"
   },
   {
     "date": "2026-10-19",
@@ -20831,7 +20831,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "6.39"
+    "raw_value": "5.71"
   },
   {
     "date": "2026-10-20",
@@ -21084,7 +21084,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.4"
+    "raw_value": "8.41"
   },
   {
     "date": "2026-10-25",
@@ -21139,7 +21139,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.28"
+    "raw_value": "8.3"
   },
   {
     "date": "2026-10-26",
@@ -21183,7 +21183,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.24"
+    "raw_value": "8.26"
   },
   {
     "date": "2026-10-26",
@@ -21205,7 +21205,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.14"
+    "raw_value": "0.11"
   },
   {
     "date": "2026-10-26",
@@ -21216,7 +21216,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "22.66"
+    "raw_value": "3.27"
   },
   {
     "date": "2026-10-26",
@@ -21227,7 +21227,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "6.84"
+    "raw_value": "7.53"
   },
   {
     "date": "2026-10-26",
@@ -21282,7 +21282,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.17"
+    "raw_value": "8.21"
   },
   {
     "date": "2026-10-28",
@@ -21326,7 +21326,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.14"
+    "raw_value": "8.18"
   },
   {
     "date": "2026-10-29",
@@ -21370,7 +21370,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "8.03"
+    "raw_value": "8.08"
   },
   {
     "date": "2026-10-30",
@@ -21425,7 +21425,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.92"
+    "raw_value": "7.97"
   },
   {
     "date": "2026-10-31",
@@ -21469,7 +21469,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.86"
+    "raw_value": "7.91"
   },
   {
     "date": "2026-11-01",
@@ -21502,7 +21502,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.81"
+    "raw_value": "7.85"
   },
   {
     "date": "2026-11-02",
@@ -21524,7 +21524,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.6"
+    "raw_value": "7.63"
   },
   {
     "date": "2026-11-02",
@@ -21535,7 +21535,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_cases_surveyILIRateByWeek",
-    "raw_value": "50.72"
+    "raw_value": "7.25"
   },
   {
     "date": "2026-11-02",
@@ -21546,7 +21546,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.13"
+    "raw_value": "0.21"
   },
   {
     "date": "2026-11-02",
@@ -21557,7 +21557,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "6.25"
+    "raw_value": "6.53"
   },
   {
     "date": "2026-11-02",
@@ -21568,7 +21568,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "7.99"
+    "raw_value": "6.73"
   },
   {
     "date": "2026-11-03",
@@ -21590,7 +21590,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.51"
+    "raw_value": "7.54"
   },
   {
     "date": "2026-11-03",
@@ -21623,7 +21623,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.48"
+    "raw_value": "7.51"
   },
   {
     "date": "2026-11-05",
@@ -21645,7 +21645,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.48"
+    "raw_value": "7.51"
   },
   {
     "date": "2026-11-06",
@@ -21678,7 +21678,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.48"
+    "raw_value": "7.52"
   },
   {
     "date": "2026-11-06",
@@ -21700,7 +21700,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "208.0"
+    "raw_value": "209.0"
   },
   {
     "date": "2026-11-07",
@@ -21711,7 +21711,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.41"
+    "raw_value": "7.47"
   },
   {
     "date": "2026-11-08",
@@ -21744,7 +21744,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.38"
+    "raw_value": "7.45"
   },
   {
     "date": "2026-11-09",
@@ -21766,7 +21766,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.33"
+    "raw_value": "7.4"
   },
   {
     "date": "2026-11-09",
@@ -21799,7 +21799,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "32.65"
+    "raw_value": "5.18"
   },
   {
     "date": "2026-11-09",
@@ -21810,7 +21810,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "10.18"
+    "raw_value": "9.63"
   },
   {
     "date": "2026-11-10",
@@ -21832,7 +21832,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.31"
+    "raw_value": "7.39"
   },
   {
     "date": "2026-11-11",
@@ -21854,7 +21854,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.27"
+    "raw_value": "7.37"
   },
   {
     "date": "2026-11-12",
@@ -21876,7 +21876,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.13"
+    "raw_value": "7.23"
   },
   {
     "date": "2026-11-12",
@@ -21920,7 +21920,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.08"
+    "raw_value": "7.15"
   },
   {
     "date": "2026-11-14",
@@ -21942,7 +21942,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.09"
+    "raw_value": "7.16"
   },
   {
     "date": "2026-11-15",
@@ -21964,7 +21964,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "280.0"
+    "raw_value": "281.0"
   },
   {
     "date": "2026-11-15",
@@ -21975,7 +21975,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.05"
+    "raw_value": "7.11"
   },
   {
     "date": "2026-11-16",
@@ -21997,7 +21997,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.02"
+    "raw_value": "7.09"
   },
   {
     "date": "2026-11-16",
@@ -22019,7 +22019,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.56"
+    "raw_value": "0.48"
   },
   {
     "date": "2026-11-16",
@@ -22030,7 +22030,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "34.78"
+    "raw_value": "2.66"
   },
   {
     "date": "2026-11-16",
@@ -22041,7 +22041,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "13.15"
+    "raw_value": "18.21"
   },
   {
     "date": "2026-11-17",
@@ -22052,7 +22052,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "463.0"
+    "raw_value": "465.0"
   },
   {
     "date": "2026-11-17",
@@ -22063,7 +22063,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.11"
+    "raw_value": "7.18"
   },
   {
     "date": "2026-11-17",
@@ -22085,7 +22085,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "459.0"
+    "raw_value": "462.0"
   },
   {
     "date": "2026-11-18",
@@ -22096,7 +22096,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.22"
+    "raw_value": "7.31"
   },
   {
     "date": "2026-11-19",
@@ -22118,7 +22118,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.15"
+    "raw_value": "7.24"
   },
   {
     "date": "2026-11-20",
@@ -22129,7 +22129,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "406.0"
+    "raw_value": "407.0"
   },
   {
     "date": "2026-11-20",
@@ -22151,7 +22151,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.14"
+    "raw_value": "7.23"
   },
   {
     "date": "2026-11-21",
@@ -22173,7 +22173,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.08"
+    "raw_value": "7.17"
   },
   {
     "date": "2026-11-22",
@@ -22195,7 +22195,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "300.0"
+    "raw_value": "301.0"
   },
   {
     "date": "2026-11-22",
@@ -22206,7 +22206,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.05"
+    "raw_value": "7.14"
   },
   {
     "date": "2026-11-23",
@@ -22228,7 +22228,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.01"
+    "raw_value": "7.09"
   },
   {
     "date": "2026-11-23",
@@ -22239,7 +22239,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_cases_surveyILIRateByWeek",
-    "raw_value": "7.99"
+    "raw_value": "54.36"
   },
   {
     "date": "2026-11-23",
@@ -22250,7 +22250,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.14"
+    "raw_value": "0.54"
   },
   {
     "date": "2026-11-23",
@@ -22261,7 +22261,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "3.79"
+    "raw_value": "22.84"
   },
   {
     "date": "2026-11-23",
@@ -22272,54 +22272,10 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "23.15"
+    "raw_value": "28.91"
   },
   {
     "date": "2026-11-24",
-    "source": "UKHSA",
-    "topic": "COVID-19",
-    "prevalence_proportion": null,
-    "prevalence_ratio": null,
-    "lower_ci": null,
-    "upper_ci": null,
-    "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "444.0"
-  },
-  {
-    "date": "2026-11-24",
-    "source": "UKHSA",
-    "topic": "COVID-19",
-    "prevalence_proportion": null,
-    "prevalence_ratio": null,
-    "lower_ci": null,
-    "upper_ci": null,
-    "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "6.91"
-  },
-  {
-    "date": "2026-11-25",
-    "source": "UKHSA",
-    "topic": "COVID-19",
-    "prevalence_proportion": null,
-    "prevalence_ratio": null,
-    "lower_ci": null,
-    "upper_ci": null,
-    "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "448.0"
-  },
-  {
-    "date": "2026-11-25",
-    "source": "UKHSA",
-    "topic": "COVID-19",
-    "prevalence_proportion": null,
-    "prevalence_ratio": null,
-    "lower_ci": null,
-    "upper_ci": null,
-    "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "6.84"
-  },
-  {
-    "date": "2026-11-26",
     "source": "UKHSA",
     "topic": "COVID-19",
     "prevalence_proportion": null,
@@ -22330,6 +22286,50 @@
     "raw_value": "445.0"
   },
   {
+    "date": "2026-11-24",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "6.97"
+  },
+  {
+    "date": "2026-11-25",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "451.0"
+  },
+  {
+    "date": "2026-11-25",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "6.89"
+  },
+  {
+    "date": "2026-11-26",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "446.0"
+  },
+  {
     "date": "2026-11-26",
     "source": "UKHSA",
     "topic": "COVID-19",
@@ -22338,7 +22338,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "6.83"
+    "raw_value": "6.87"
   },
   {
     "date": "2026-11-27",
@@ -22349,7 +22349,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "503.0"
+    "raw_value": "505.0"
   },
   {
     "date": "2026-11-27",
@@ -22371,7 +22371,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "6.93"
+    "raw_value": "6.96"
   },
   {
     "date": "2026-11-27",
@@ -22393,7 +22393,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "338.0"
+    "raw_value": "341.0"
   },
   {
     "date": "2026-11-28",
@@ -22404,7 +22404,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.0"
+    "raw_value": "7.03"
   },
   {
     "date": "2026-11-29",
@@ -22426,7 +22426,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "377.0"
+    "raw_value": "378.0"
   },
   {
     "date": "2026-11-29",
@@ -22437,7 +22437,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "6.97"
+    "raw_value": "6.99"
   },
   {
     "date": "2026-11-30",
@@ -22448,7 +22448,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "516.0"
+    "raw_value": "519.0"
   },
   {
     "date": "2026-11-30",
@@ -22459,7 +22459,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.05"
+    "raw_value": "7.08"
   },
   {
     "date": "2026-11-30",
@@ -22470,7 +22470,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_cases_surveyILIRateByWeek",
-    "raw_value": "75.22"
+    "raw_value": "10.69"
   },
   {
     "date": "2026-11-30",
@@ -22481,7 +22481,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
-    "raw_value": "0.55"
+    "raw_value": "0.72"
   },
   {
     "date": "2026-11-30",
@@ -22492,7 +22492,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
-    "raw_value": "6.9"
+    "raw_value": "59.59"
   },
   {
     "date": "2026-11-30",
@@ -22503,7 +22503,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_testing_positivityByWeek",
-    "raw_value": "26.8"
+    "raw_value": "44.02"
   },
   {
     "date": "2026-11-30",
@@ -22525,7 +22525,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "534.0"
+    "raw_value": "535.0"
   },
   {
     "date": "2026-12-01",
@@ -22536,7 +22536,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.06"
+    "raw_value": "7.08"
   },
   {
     "date": "2026-12-02",
@@ -22547,7 +22547,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "540.0"
+    "raw_value": "543.0"
   },
   {
     "date": "2026-12-02",
@@ -22558,7 +22558,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.04"
+    "raw_value": "7.07"
   },
   {
     "date": "2026-12-03",
@@ -22569,7 +22569,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "450.0"
+    "raw_value": "451.0"
   },
   {
     "date": "2026-12-03",
@@ -22580,7 +22580,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "7.06"
+    "raw_value": "7.02"
   },
   {
     "date": "2026-12-04",
@@ -22591,7 +22591,18 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "450.0"
+    "raw_value": "463.0"
+  },
+  {
+    "date": "2026-12-04",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_deaths_ONSRegByWeek",
+    "raw_value": "143.0"
   },
   {
     "date": "2026-12-04",
@@ -22602,7 +22613,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "6.94"
+    "raw_value": "6.86"
   },
   {
     "date": "2026-12-05",
@@ -22613,7 +22624,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "317.0"
+    "raw_value": "324.0"
   },
   {
     "date": "2026-12-05",
@@ -22624,7 +22635,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "6.91"
+    "raw_value": "6.76"
   },
   {
     "date": "2026-12-05",
@@ -22657,7 +22668,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "301.0"
+    "raw_value": "321.0"
   },
   {
     "date": "2026-12-06",
@@ -22668,7 +22679,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "6.88"
+    "raw_value": "6.67"
   },
   {
     "date": "2026-12-07",
@@ -22679,7 +22690,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "439.0"
+    "raw_value": "475.0"
   },
   {
     "date": "2026-12-07",
@@ -22690,7 +22701,7 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_testing_positivity7DayRolling",
-    "raw_value": "6.89"
+    "raw_value": "6.66"
   },
   {
     "date": "2026-12-07",
@@ -22701,7 +22712,40 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "influenza_cases_surveyILIRateByWeek",
-    "raw_value": "17.13"
+    "raw_value": "79.8"
+  },
+  {
+    "date": "2026-12-07",
+    "source": "UKHSA",
+    "topic": "Influenza",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "influenza_healthcare_ICUHDUadmissionRateByWeek",
+    "raw_value": "0.51"
+  },
+  {
+    "date": "2026-12-07",
+    "source": "UKHSA",
+    "topic": "Influenza",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "influenza_healthcare_hospitalAdmissionRateByWeek",
+    "raw_value": "3.54"
+  },
+  {
+    "date": "2026-12-07",
+    "source": "UKHSA",
+    "topic": "Influenza",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "influenza_testing_positivityByWeek",
+    "raw_value": "23.2"
   },
   {
     "date": "2026-12-08",
@@ -22712,7 +22756,18 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "302.0"
+    "raw_value": "459.0"
+  },
+  {
+    "date": "2026-12-08",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "6.59"
   },
   {
     "date": "2026-12-09",
@@ -22723,7 +22778,18 @@
     "lower_ci": null,
     "upper_ci": null,
     "metric_type": "COVID-19_cases_casesByDay",
-    "raw_value": "63.0"
+    "raw_value": "419.0"
+  },
+  {
+    "date": "2026-12-09",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "6.43"
   },
   {
     "date": "2026-12-09",
@@ -22737,7 +22803,161 @@
     "raw_value": "24910387"
   },
   {
+    "date": "2026-12-10",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "461.0"
+  },
+  {
+    "date": "2026-12-10",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "6.39"
+  },
+  {
+    "date": "2026-12-11",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "361.0"
+  },
+  {
+    "date": "2026-12-11",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "6.35"
+  },
+  {
+    "date": "2026-12-12",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "264.0"
+  },
+  {
+    "date": "2026-12-12",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "6.28"
+  },
+  {
+    "date": "2026-12-13",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "285.0"
+  },
+  {
+    "date": "2026-12-13",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "6.32"
+  },
+  {
+    "date": "2026-12-14",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "356.0"
+  },
+  {
+    "date": "2026-12-14",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_testing_positivity7DayRolling",
+    "raw_value": "6.17"
+  },
+  {
+    "date": "2026-12-14",
+    "source": "UKHSA",
+    "topic": "Influenza",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "influenza_cases_surveyILIRateByWeek",
+    "raw_value": "17.75"
+  },
+  {
     "date": "2026-12-15",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "236.0"
+  },
+  {
+    "date": "2026-12-15",
+    "source": "disease.sh",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "cases",
+    "raw_value": "24910387"
+  },
+  {
+    "date": "2026-12-16",
+    "source": "UKHSA",
+    "topic": "COVID-19",
+    "prevalence_proportion": null,
+    "prevalence_ratio": null,
+    "lower_ci": null,
+    "upper_ci": null,
+    "metric_type": "COVID-19_cases_casesByDay",
+    "raw_value": "52.0"
+  },
+  {
+    "date": "2026-12-18",
     "source": "disease.sh",
     "topic": "COVID-19",
     "prevalence_proportion": null,
